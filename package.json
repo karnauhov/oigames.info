@@ -1,0 +1,28 @@
+{
+  "name": "oigames",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "node scripts/check.mjs && node --test tests/*.test.mjs",
+    "build": "node scripts/check.mjs && astro build && node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "npm run check && npm run build",
+    "release:check": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "astro": "7.5.2",
+    "parse5": "8.1.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

@@ -1,0 +1,16 @@
+# Local OI Games records, source archives and working files
+/documents/
+/resources/
+/LOCAL.md
+/AGENTS.md
+
+# Local installs, generated output and diagnostics
+/node_modules/
+/.astro/
+/dist/
+/coverage/
+/test-results/
+/playwright-report/
+/npm-debug.log*
+/.env
+/.env.*
