@@ -1,5 +1,7 @@
 name: Release to Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       reviewed_sha:
@@ -15,7 +17,10 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'karnauhov/oigames.info' && github.ref == 'refs/heads/main' && inputs.reviewed_sha == github.sha
+    if: >-
+      github.repository == 'karnauhov/oigames.info' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || inputs.reviewed_sha == github.sha)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -36,10 +41,12 @@ jobs:
         id: pages
         with:
           enablement: false
-      - run: npm test
+      - name: Build and verify the site at the configured Pages path
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
-      - run: npm run release:check
+        run: |
+          npm test
+          npm run release:check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./dist
@@ -47,7 +54,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && inputs.reviewed_sha == github.sha
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
