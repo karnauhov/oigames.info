@@ -26,7 +26,7 @@ Open [the Spanish rules route](http://127.0.0.1:4321/es/labyrinth/rules/) direct
 | `npm test` | Runs check and build. The temporary server binds only to loopback and stops after verification. |
 | `npm run release:check` | After building, checks that preview pages opt out of indexing and stable releases exclude the probe. |
 
-The five routes are `/`, `/lang/`, `/en/labyrinth/rules/`, `/es/labyrinth/rules/` and `/uk/labyrinth/rules/`. Each has its own HTML file. The only other output is `assets/probe.svg`. The verifier prints a SHA-256 digest of sorted file paths and bytes. Use the same base path when comparing builds.
+The five routes are `/`, `/lang/`, `/en/labyrinth/rules/`, `/es/labyrinth/rules/` and `/uk/labyrinth/rules/`. Each has its own HTML file. All five pages share the portal icon in `favicon.svg` and the test image in `assets/probe.svg`. The verifier prints a SHA-256 digest of sorted file paths and bytes. Use the same base path when comparing builds.
 
 Check the GitHub project path with `SITE_BASE=/oigames.info/ npm test` on Linux. On PowerShell set `$env:SITE_BASE = '/oigames.info/'` before running `npm test`. Keep that value for preview. Clear it with `Remove-Item Env:SITE_BASE` and rebuild to restore the root path. The path base alone does not configure hosting or DNS.
 
