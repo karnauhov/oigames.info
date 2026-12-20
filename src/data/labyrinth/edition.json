@@ -1,0 +1,82 @@
+{
+  "id": "es-4820269920019",
+  "version": "0.1.0-rc.1",
+  "languages": [
+    "en",
+    "es",
+    "uk"
+  ],
+  "chapters": {
+    "story": [
+      "STORY",
+      "GOAL",
+      "BOX"
+    ],
+    "setup": [
+      "SET.LEVEL",
+      "SET.CENTER",
+      "SET.SHUFFLE",
+      "SET.GRID"
+    ],
+    "turn": [
+      "TURN",
+      "REF",
+      "DIE.1",
+      "DIE.2",
+      "DIE.3",
+      "DIE.4",
+      "DIE.5",
+      "DIE.6",
+      "DIE.EDGE",
+      "STEP",
+      "STEP.OCCUPIED",
+      "STEP.BLOCKED",
+      "STEP.RETURN",
+      "STEP.ALL"
+    ],
+    "teleports": [
+      "GATE.EDGE",
+      "GATE.OPEN",
+      "GATE.CROSS",
+      "GATE.MISS"
+    ],
+    "end": [
+      "END.EASY",
+      "END.HARD"
+    ],
+    "symbols": [
+      "SIGN.PLAYER",
+      "SIGN.EVERY",
+      "SIGN.GAME",
+      "SIGN.TOKEN"
+    ],
+    "effects": [
+      "STOP",
+      "G4",
+      "C5",
+      "CLIFF",
+      "C3",
+      "D5",
+      "A1",
+      "G2",
+      "D6",
+      "C2",
+      "A4",
+      "E3",
+      "E5",
+      "B4",
+      "D1",
+      "F0"
+    ],
+    "finish": [
+      "FINISH"
+    ],
+    "example": [
+      "S5"
+    ]
+  },
+  "bonus": [
+    3,
+    2
+  ]
+}

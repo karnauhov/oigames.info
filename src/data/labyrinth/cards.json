@@ -1,0 +1,247 @@
+{
+  "A0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "A1": {
+    "effect": "A1",
+    "cell": "3,3",
+    "sign": "TOKEN"
+  },
+  "A2": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "A3": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "A4": {
+    "effect": "A4",
+    "cell": "3,3",
+    "sign": "TOKEN"
+  },
+  "A5": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "A6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B1": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B2": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B3": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B4": {
+    "effect": "B4",
+    "cell": "3,1",
+    "sign": "EVERY"
+  },
+  "B5": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "B6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "C0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "C1": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "C2": {
+    "effect": "C2",
+    "cell": "2,3",
+    "sign": "TOKEN"
+  },
+  "C3": {
+    "effect": "C3",
+    "cell": "1,1",
+    "sign": "TOKEN"
+  },
+  "C4": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "C5": {
+    "effect": "C5",
+    "cell": null,
+    "sign": "EVERY"
+  },
+  "C6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "D0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "D1": {
+    "effect": "D1",
+    "cell": "2,2",
+    "sign": "GAME"
+  },
+  "D2": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "D3": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "D4": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "D5": {
+    "effect": "D5",
+    "cell": "1,2",
+    "sign": "GAME"
+  },
+  "D6": {
+    "effect": "D6",
+    "cell": "2,3",
+    "sign": "GAME"
+  },
+  "E0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "E1": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "E2": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "E3": {
+    "effect": "E3",
+    "cell": "1,3",
+    "sign": "EVERY"
+  },
+  "E4": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "E5": {
+    "effect": "E5",
+    "cell": "1,1",
+    "sign": "EVERY"
+  },
+  "E6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "F0": {
+    "effect": "F0",
+    "cell": "2,3",
+    "sign": "PLAYER"
+  },
+  "F1": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "F2": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "F3": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "F4": {
+    "effect": "CLIFF",
+    "cell": "3,2",
+    "sign": "EVERY"
+  },
+  "F5": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "F6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "G0": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "G1": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  },
+  "G2": {
+    "effect": "G2",
+    "cell": "1,2",
+    "sign": "TOKEN"
+  },
+  "G3": {
+    "effect": "CLIFF",
+    "cell": "1,1",
+    "sign": "EVERY"
+  },
+  "G4": {
+    "effect": "G4",
+    "cell": null,
+    "sign": "EVERY"
+  },
+  "G5": {
+    "effect": "CLIFF",
+    "cell": "1,3",
+    "sign": "EVERY"
+  },
+  "G6": {
+    "effect": null,
+    "cell": null,
+    "sign": null
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "titles": {
+    "story": "The castle",
+    "setup": "Set-up",
+    "turn": "Your turn",
+    "teleports": "Teleports",
+    "end": "End of the turn",
+    "symbols": "Symbols",
+    "effects": "Special rooms and cells",
+    "finish": "End of play",
+    "example": "A complete turn"
+  },
+  "text": {
+    "BOOK": {
+      "short": "Labyrinth",
+      "full": "A guide to the castle"
+    },
+    "STORY": {
+      "short": "The library",
+      "full": "The last readers hear a clock ticking. A flash lights up the shelves, space folds in on itself and everyone vanishes. When the light fades, stone walls surround you. How will you get out?"
+    },
+    "GOAL": {
+      "short": "Find the exit",
+      "full": "Be the first to reach the exit cell in F0. Each roll can change the castle. Getting to the right room is only part of the challenge."
+    },
+    "BOX": {
+      "short": "In the box",
+      "full": "49 room cards, 1 rulebook, 9 pawns, 1 die and 15 tokens. There are 3 of each kind. The 9 helpful tokens show spyglasses, remotes or mini portals. The 6 harmful tokens show traps or skulls."
+    },
+    "SET.LEVEL": {
+      "short": "Choose a level",
+      "full": "Agree on Easy or Hard before you start. Use that level for everyone throughout the game. The feather marks Easy, the weight marks Hard."
+    },
+    "SET.CENTER": {
+      "short": "Start in the centre",
+      "full": "Choose a room with no red or green teleports, for example B0. Lay it face up in the centre. Each player puts a pawn in a different cell of its 3×3 grid."
+    },
+    "SET.SHUFFLE": {
+      "short": "Mix the orientations",
+      "full": "Shuffle the remaining cards. Turn some stacks clockwise and others anticlockwise as you shuffle. The direction each card faces changes the paths."
+    },
+    "SET.GRID": {
+      "short": "Build the board",
+      "full": "Lay the remaining 48 cards face down around the centre to make a 7×7 square. Leave roughly 2 cm between cards so you can turn them over."
+    },
+    "TURN": {
+      "short": "One roll, two actions",
+      "full": "Take turns. Roll the die once. First change the room that holds your pawn. Then use the same number for your steps. Keep pawns on their own cells as the cards move. Use the same board directions for everyone."
+    },
+    "DIE.1": {
+      "short": "1 · Left",
+      "full": "Swap your room with the one immediately to its left."
+    },
+    "DIE.2": {
+      "short": "2 · Right",
+      "full": "Swap your room with the one immediately to its right."
+    },
+    "DIE.3": {
+      "short": "3 · Up",
+      "full": "Swap your room with the one directly above it."
+    },
+    "DIE.4": {
+      "short": "4 · Down",
+      "full": "Swap your room with the one directly below it."
+    },
+    "DIE.5": {
+      "short": "5 · Clockwise",
+      "full": "Rotate your room 90° clockwise in place."
+    },
+    "DIE.6": {
+      "short": "6 · Anticlockwise",
+      "full": "Rotate your room 90° anticlockwise in place."
+    },
+    "DIE.EDGE": {
+      "short": "No neighbour",
+      "full": "If the indicated room is missing, skip the swap and take your steps. When swapping cards, keep their orientation and leave hidden rooms face down."
+    },
+    "STEP": {
+      "short": "One step per cell",
+      "full": "Move to an adjacent cell horizontally or vertically. Diagonal moves are forbidden. Walls block movement unless G2 applies."
+    },
+    "STEP.OCCUPIED": {
+      "short": "One pawn per cell",
+      "full": "You cannot land on or pass through another pawn. This also applies to the cell across a teleport."
+    },
+    "STEP.BLOCKED": {
+      "short": "No legal move",
+      "full": "If your pawn cannot move, skip movement. Leave the room change in place and end the turn."
+    },
+    "STEP.RETURN": {
+      "short": "Backtracking is allowed",
+      "full": "You may return to the cell you just left, even several times between the same two cells."
+    },
+    "STEP.ALL": {
+      "short": "Use all your steps",
+      "full": "You must use the full roll unless a limit, an immediate stop or a lack of legal moves prevents it."
+    },
+    "GATE.EDGE": {
+      "short": "Outer edge",
+      "full": "A teleport facing off the board is closed. You cannot enter it."
+    },
+    "GATE.OPEN": {
+      "short": "Reveal rooms as you go",
+      "full": "When you use a teleport towards a hidden room, turn that card face up. Always flip cards the same way, for example from left to right. You can reveal several rooms in a turn, one at a time as you reach them."
+    },
+    "GATE.CROSS": {
+      "short": "Check the opposite cell",
+      "full": "If both edges have a teleport at the same position and the opposite cell is free, step straight across. The colours can differ. You must enter even if the effect is harmful. The Spyglass token from C2 lets you look first and stay on your side."
+    },
+    "GATE.MISS": {
+      "short": "No matching teleport",
+      "full": "If there is no teleport facing yours, return to the cell you left. The failed attempt costs 1 step. Use any remaining steps as usual."
+    },
+    "END.EASY": {
+      "short": "Easy · Leave rooms visible",
+      "full": "At the end of the turn, leave revealed rooms face up. C5 has its own instructions for shuffling."
+    },
+    "END.HARD": {
+      "short": "Hard · Hide empty rooms",
+      "full": "At the end of the turn, turn every face-up room without a pawn face down, using the same flip as before. Rooms with pawns stay visible."
+    },
+    "SIGN.PLAYER": {
+      "short": "Player with 1 · Once per player",
+      "full": "Each player can trigger this effect once."
+    },
+    "SIGN.EVERY": {
+      "short": "Player with ∞ · Every visit",
+      "full": "The effect applies each time a player lands on the marked cell or enters the special room."
+    },
+    "SIGN.GAME": {
+      "short": "1 alone · Once per game",
+      "full": "Once the effect has been used, nobody can use it again this game."
+    },
+    "SIGN.TOKEN": {
+      "short": "Stack · Take a token",
+      "full": "Take the matching token if available. Its effect applies each turn while you hold it. If none is left, you gain no effect."
+    },
+    "STOP": {
+      "short": "Stop immediately",
+      "full": "Landing on an artefact or entering C5 or G4 ends your turn. Discard unused steps and resolve the effect. The stop still applies if a token is unavailable or the effect has been used. In other rooms, only the marked cell triggers the special effect."
+    },
+    "G4": {
+      "short": "G4 · Abyss",
+      "full": "Every visit. Easy - keep rolling on your turns and move the room as usual. Your pawn waits until you roll 6. You can then leave by any teleport in the room. Hard - you are out of the game."
+    },
+    "C5": {
+      "short": "C5 · Confusion",
+      "full": "Every visit. Collect the surrounding cards without pawns, including diagonals. Easy - take the nearest ring, up to 8. Hard - take both rings, up to 24. Shuffle them and deal them face down into the same spaces, face up instead if D6 is active on Easy. Leave occupied rooms and C5 in place. On your next turn you may leave by any teleport."
+    },
+    "CLIFF": {
+      "short": "F4, G3, G5 · Cliff",
+      "full": "Every landing on the cliff cell. Easy - skip 1 turn. Your room does not move on that turn. Hard - you are out of the game."
+    },
+    "C3": {
+      "short": "C3 · Fear",
+      "full": "With the Fear token, you cannot enter a room that holds another pawn. If someone joins you, skip turns until you are alone. This waiting rule does not apply in C3. Return the token at E5."
+    },
+    "D5": {
+      "short": "D5 · Short circuit",
+      "full": "Once per game. Announce the countdown aloud. Each player has 20 turns on Easy or 10 on Hard to escape. Count from each player’s next turn. Skipped turns and extra turns from B4 count too. D1 stops all countdowns. If yours is still active and you have not escaped by the end of your last turn, you are out."
+    },
+    "A1": {
+      "short": "A1 · Foot injury",
+      "full": "With the Foot Injury token, use the roll for the room as usual. Limit your steps each turn to the lower of your roll and the cap. Easy - at most 3. Hard - at most 2. Return the token at E5."
+    },
+    "G2": {
+      "short": "G2 · Short-range teleport",
+      "full": "With this token, you may cross internal walls on subsequent turns. Easy - as often as your steps allow. Hard - once per turn. Each crossing costs a step. You still need matching teleports between rooms."
+    },
+    "D6": {
+      "short": "D6 · Teleport plans",
+      "full": "Once per game. Easy - reveal all hidden rooms. All rooms stay face up until the end of the game, even after C5 shuffles them. Hard - reveal any 3 hidden rooms until the end of this turn. Then turn empty rooms face down as usual."
+    },
+    "C2": {
+      "short": "C2 · Spyglass",
+      "full": "With the Spyglass token, look through a teleport before crossing. Reveal the room opposite if needed. You can stay in your room even if the teleports line up. Looking costs no steps. Crossing costs 1 step."
+    },
+    "A4": {
+      "short": "A4 · Teleport remote",
+      "full": "With this token, choose each turn. Easy - use any of the 6 room actions or leave the room in place. Hard - follow the roll or skip the room action. On either level the roll still determines your steps."
+    },
+    "E3": {
+      "short": "E3 · Wishing well",
+      "full": "Every visit. Move your pawn to another free cell. Easy - you may choose a hidden room. If you reveal it, you must choose a free cell in that room. Hard - choose only from rooms already face up. On either level, resolve any artefact you land on immediately."
+    },
+    "E5": {
+      "short": "E5 · First aid kit",
+      "full": "Every visit. Return any Foot Injury (A1) and Fear (C3) tokens you hold. Both effects end. Keep your other tokens."
+    },
+    "B4": {
+      "short": "B4 · Slow motion",
+      "full": "Every landing on the artefact ends the current turn. Immediately take 3 extra turns on Easy or 2 on Hard before passing the die. Roll again for each turn, change the room, move and finish the turn as usual. If you land here again during a bonus turn, add the full bonus to any turns left. Staying on the cell gives no bonus."
+    },
+    "D1": {
+      "short": "D1 · Power restored",
+      "full": "Once per game. Stop the active D5 countdown for everyone. If you land here before D5 starts, you do not use up D1. A cancelled short circuit cannot start again."
+    },
+    "F0": {
+      "short": "F0 · Exit",
+      "full": "Once per player. Reach the glowing exit cell to leave the castle. The first player out wins. The others keep playing."
+    },
+    "FINISH": {
+      "short": "When play ends",
+      "full": "After the first escape, the others keep playing. The game ends when nobody is left to play. Players who were eliminated do not take any more turns."
+    },
+    "REF": {
+      "short": "Direction guide",
+      "full": "Use this diagram from the same side of the board for every turn."
+    },
+    "S5": {
+      "short": "Try a roll of 5",
+      "full": "Read coordinates as (column,row) from the top left, starting at 1. Put B0 face up in the centre and your pawn at (3,1). Place A2 face down immediately to the left. Before the roll, orient both cards so that their codes would appear at the bottom left face up. Roll 5 and turn B0 clockwise with your pawn. From (3,3) go left twice, then up twice to (1,1). Reveal A2. Both teleports line up. Step 5 takes you left into A2 (3,1). On Easy leave B0 visible. On Hard turn B0 face down."
+    }
+  }
+}

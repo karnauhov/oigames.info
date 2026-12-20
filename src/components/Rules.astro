@@ -1,0 +1,69 @@
+---
+import { art } from '../site.mjs';
+import Action from './Action.astro';
+import Directions from './Directions.astro';
+const { ctx } = Astro.props;
+const { page, book, text, titles, t, home, card } = ctx;
+const printing = page.view === 'print';
+const questions = {
+  faqOccupied: 'STEP.OCCUPIED', faqMiss: 'GATE.MISS', faqReturn: 'STEP.RETURN',
+  faqStop: 'STOP', faqCountdown: 'D1', faqEnd: 'FINISH',
+};
+const brief = ['GOAL','SET.CENTER','SET.GRID','TURN','REF','DIE.EDGE','STEP','STEP.OCCUPIED',
+  'GATE.EDGE','GATE.OPEN','GATE.CROSS','GATE.MISS','STOP','END.EASY','END.HARD','F0','FINISH'];
+const sections = { ...titles, faq: t.faq, updates: t.updates };
+const illustrations = key => Object.keys(book.cards).filter(code => book.cards[code].effect === key);
+---
+<h1>{printing ? t.print : t.rules}</h1>
+<img src={art('ornament.svg')} alt="" class="ornament" />
+{printing ? <>
+  <button class="btn primary" id="print" hidden data-enhance>{t.printNow}</button>
+  <div class="sheet">
+    {brief.map(key => <article><h2>{text[key].short}</h2><p>{text[key].full}</p>
+      {key === 'REF' && <Directions text={text} />}</article>)}
+  </div>
+</> : <>
+  <nav class="rule-nav" aria-label={text.BOOK.short}>
+    <Action href={home + 'turn/'} icon="die.svg" kind="btn primary">{t.start}</Action>
+    <Action href={home + 'cards/'} icon="magnify" kind="btn secondary">{t.index}</Action>
+  </nav>
+  <nav class="ribbon" aria-label={t.contents}>
+    <details id="contents">
+      <summary>{t.contents}<i class="chevron" aria-hidden="true"></i></summary>
+      <div>{Object.entries(sections).map(([id, label]) => <a href={'#' + id}>{label}</a>)}</div>
+    </details>
+    <a href={home + 'print/'}>{t.print}</a>
+  </nav>
+  <div class="reader">
+  <nav class="chapter-index" aria-label={t.contents}>
+    <h2>{t.contents}</h2>
+    {Object.entries(sections).map(([id, label], index) =>
+      <a href={'#' + id}><small>{String(index + 1).padStart(2, '0')}</small>{label}</a>)}
+    <a class="print-link" href={home + 'print/'}><i class="glyph book" aria-hidden="true"></i>{t.print}</a>
+  </nav>
+  <div class="chapters">
+    {Object.entries(sections).map(([id, label], index) => <details id={id} name="chapters">
+      <summary><small>{String(index + 1).padStart(2, '0')}</small><strong>{label}</strong><i class="chevron" aria-hidden="true"></i></summary>
+      {book.chapters[id]?.map(key => <article id={'rule-' + key.toLowerCase().replaceAll('.', '-')}>
+        <h2><a href={'#rule-' + key.toLowerCase().replaceAll('.', '-')}>{text[key].short}</a></h2>
+        <p>{text[key].full}</p>
+        {key === 'REF' && <Directions text={text} />}
+        {key === 'S5' && <Action href={home + 'turn/'} icon="die.svg">{t.start}</Action>}
+        {illustrations(key).length > 0 && <div class="inline-cards">
+          {illustrations(key).map(code => <a href={card(code) + '?via=rules'}>
+            <img class="card" src={art(code + '.webp')} loading="lazy" alt="" />{code}<i class="chevron" aria-hidden="true"></i>
+          </a>)}
+        </div>}
+      </article>)}
+      {id === 'faq' && Object.entries(questions).map(([q, key]) => <article id={q}>
+        <h2><a href={'#' + q}>{t[q]}</a></h2><p>{text[key].full}</p>
+      </article>)}
+      {id === 'updates' && <article><p>{t.correction}</p>
+        <div class="inline-cards">{['B4','D5','D1'].map(code => <a href={card(code)}>{code}<i class="chevron" aria-hidden="true"></i></a>)}</div>
+      </article>}
+    </details>)}
+  </div>
+  </div>
+</>}
+<p class="edition">{text.BOOK.short} · {t.edition} · {book.version}</p>
+<a class="sub" href={home}>{t.exit} <i class="chevron" aria-hidden="true"></i></a>

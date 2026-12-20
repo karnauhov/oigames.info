@@ -1,0 +1,6 @@
+---
+import { art } from '../site.mjs';
+const { text } = Astro.props;
+const labels = [text.REF.short, ...[1,2,3,4,5,6].map(n => text['DIE.' + n].short)];
+---
+<img src={art('directions.svg')} alt={labels.join('. ')} class="directions" loading="lazy" />

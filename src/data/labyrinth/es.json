@@ -1,0 +1,215 @@
+{
+  "titles": {
+    "story": "El castillo",
+    "setup": "Preparación",
+    "turn": "Tu turno",
+    "teleports": "Telepuertos",
+    "end": "Final del turno",
+    "symbols": "Símbolos",
+    "effects": "Habitaciones y casillas especiales",
+    "finish": "Final de la partida",
+    "example": "Un turno completo"
+  },
+  "text": {
+    "BOOK": {
+      "short": "Laberinto",
+      "full": "Guía del castillo"
+    },
+    "STORY": {
+      "short": "La biblioteca",
+      "full": "Los últimos lectores oyen el tictac del reloj. Un destello ilumina las estanterías, el espacio se pliega y todos desaparecen. Cuando se apaga la luz, os rodean unos muros de piedra. ¿Cómo vais a salir?"
+    },
+    "GOAL": {
+      "short": "Encuentra la salida",
+      "full": "Gana quien llegue primero a la casilla de salida de F0. Cada tirada puede cambiar el castillo. Llegar a la habitación correcta es solo parte del reto."
+    },
+    "BOX": {
+      "short": "Contenido de la caja",
+      "full": "49 cartas de habitación, 1 reglamento, 9 fichas, 1 dado y 15 marcadores. Hay 3 de cada tipo. Los 9 beneficiosos muestran catalejos, mandos o miniportales. Los 6 perjudiciales muestran trampas o calaveras."
+    },
+    "SET.LEVEL": {
+      "short": "Elige la dificultad",
+      "full": "Antes de empezar, elegid entre fácil y difícil. Todos jugáis en el mismo nivel durante toda la partida. La pluma indica el nivel fácil y la pesa, el difícil."
+    },
+    "SET.CENTER": {
+      "short": "Empieza en el centro",
+      "full": "Elige una habitación sin telepuertos rojos ni verdes, por ejemplo B0. Ponla boca arriba en el centro. Cada jugador coloca su ficha en una casilla distinta de la cuadrícula de 3×3."
+    },
+    "SET.SHUFFLE": {
+      "short": "Mezcla las orientaciones",
+      "full": "Baraja las cartas restantes. Mientras las mezclas, gira unos montones en el sentido de las agujas del reloj y otros en sentido contrario. La orientación de cada carta cambia los caminos."
+    },
+    "SET.GRID": {
+      "short": "Monta el tablero",
+      "full": "Coloca las 48 cartas restantes boca abajo alrededor del centro hasta formar un cuadrado de 7×7. Deja unos 2 cm entre las cartas para poder darles la vuelta."
+    },
+    "TURN": {
+      "short": "Una tirada, dos acciones",
+      "full": "Jugad por turnos. Tira el dado una vez. Primero mueve la carta donde está tu ficha. Luego usa el mismo resultado para contar los pasos. Al mover las cartas, conserva cada ficha en su casilla. Todos usáis las mismas direcciones del tablero."
+    },
+    "DIE.1": {
+      "short": "1 · Izquierda",
+      "full": "Intercambia tu habitación con la de al lado, a la izquierda."
+    },
+    "DIE.2": {
+      "short": "2 · Derecha",
+      "full": "Intercambia tu habitación con la de al lado, a la derecha."
+    },
+    "DIE.3": {
+      "short": "3 · Arriba",
+      "full": "Intercambia tu habitación con la que está justo encima."
+    },
+    "DIE.4": {
+      "short": "4 · Abajo",
+      "full": "Intercambia tu habitación con la que está justo debajo."
+    },
+    "DIE.5": {
+      "short": "5 · Giro a la derecha",
+      "full": "Gira tu habitación 90° en el sentido de las agujas del reloj sin cambiarla de sitio."
+    },
+    "DIE.6": {
+      "short": "6 · Giro a la izquierda",
+      "full": "Gira tu habitación 90° en sentido contrario a las agujas del reloj sin cambiarla de sitio."
+    },
+    "DIE.EDGE": {
+      "short": "Sin habitación contigua",
+      "full": "Si no hay carta en esa dirección, omite el intercambio y da tus pasos. Al intercambiar cartas, conserva su orientación y deja las ocultas boca abajo."
+    },
+    "STEP": {
+      "short": "Un paso por casilla",
+      "full": "Pasa a una casilla contigua en horizontal o vertical. No puedes ir en diagonal. Las paredes impiden el paso salvo que uses G2."
+    },
+    "STEP.OCCUPIED": {
+      "short": "Una ficha por casilla",
+      "full": "No puedes ocupar una casilla con otra ficha ni pasar por ella. Esto también se aplica a la casilla al otro lado de un telepuerto."
+    },
+    "STEP.BLOCKED": {
+      "short": "Sin movimiento posible",
+      "full": "Si no puedes mover la ficha, omite el desplazamiento. Conserva el cambio de la habitación y termina el turno."
+    },
+    "STEP.RETURN": {
+      "short": "Puedes volver atrás",
+      "full": "Puedes volver a la casilla que acabas de dejar, incluso varias veces entre las mismas dos casillas."
+    },
+    "STEP.ALL": {
+      "short": "Usa todos tus pasos",
+      "full": "Debes agotar los pasos de la tirada salvo que un límite, una parada obligatoria o la falta de movimientos válidos lo impida."
+    },
+    "GATE.EDGE": {
+      "short": "Borde exterior",
+      "full": "Un telepuerto que da al exterior del tablero está cerrado. No puedes entrar en él."
+    },
+    "GATE.OPEN": {
+      "short": "Descubre las habitaciones a medida que avanzas",
+      "full": "Al usar un telepuerto hacia una habitación oculta, pon esa carta boca arriba. Dale la vuelta siempre del mismo modo, por ejemplo de izquierda a derecha. En un turno puedes descubrir varias habitaciones, una a una al llegar a ellas."
+    },
+    "GATE.CROSS": {
+      "short": "Comprueba la casilla de enfrente",
+      "full": "Si hay telepuertos enfrentados y la casilla está libre, cruza en línea recta. Los colores pueden ser distintos. Debes entrar aunque el efecto te perjudique. El marcador de Catalejo de C2 te permite mirar antes y quedarte en tu habitación."
+    },
+    "GATE.MISS": {
+      "short": "Sin telepuerto enfrente",
+      "full": "Si falta el telepuerto de enfrente, vuelve a la casilla de origen. El intento fallido cuesta 1 paso. Usa los pasos que te queden como de costumbre."
+    },
+    "END.EASY": {
+      "short": "Fácil · Habitaciones a la vista",
+      "full": "Al terminar el turno, deja boca arriba las habitaciones descubiertas. Para barajar con C5, sigue sus instrucciones."
+    },
+    "END.HARD": {
+      "short": "Difícil · Oculta las habitaciones vacías",
+      "full": "Al terminar el turno, pon boca abajo todas las habitaciones descubiertas sin fichas. Dales la vuelta del mismo modo que antes. Las habitaciones con fichas siguen a la vista."
+    },
+    "SIGN.PLAYER": {
+      "short": "Persona con 1 · Una vez por jugador",
+      "full": "Cada jugador puede activar el efecto una sola vez."
+    },
+    "SIGN.EVERY": {
+      "short": "Persona con ∞ · En cada visita",
+      "full": "El efecto se aplica cada vez que un jugador cae en la casilla señalada o entra en la habitación especial."
+    },
+    "SIGN.GAME": {
+      "short": "1 sin figura · Una vez por partida",
+      "full": "Una vez usado el efecto, nadie puede volver a usarlo en esta partida."
+    },
+    "SIGN.TOKEN": {
+      "short": "Pila · Toma un marcador",
+      "full": "Toma el marcador correspondiente si queda alguno. Su efecto se aplica cada turno mientras lo conserves. Si no queda ninguno, no obtienes el efecto."
+    },
+    "STOP": {
+      "short": "Parada obligatoria",
+      "full": "Al caer en un artefacto o entrar en C5 o G4, termina tu turno. Pierdes los pasos restantes y resuelves el efecto. También te detienes si falta el marcador o ya se ha usado el efecto. En las demás habitaciones solo se activa el efecto al pisar la casilla señalada."
+    },
+    "G4": {
+      "short": "G4 · Abismo",
+      "full": "En cada visita. Fácil - en cada turno tira el dado y mueve la habitación como de costumbre. La ficha espera hasta que saques un 6. Entonces puedes salir por cualquier telepuerto de la habitación. Difícil - quedas fuera de la partida."
+    },
+    "C5": {
+      "short": "C5 · Confusión",
+      "full": "En cada visita. Recoge las cartas de alrededor sin fichas, incluidas las diagonales. Fácil - toma el anillo más cercano, hasta 8. Difícil - toma ambos anillos, hasta 24. Barájalas y repártelas boca abajo en los mismos huecos. Si D6 está activo en fácil, déjalas boca arriba. Deja en su sitio las habitaciones ocupadas y C5. En tu siguiente turno puedes salir por cualquier telepuerto."
+    },
+    "CLIFF": {
+      "short": "F4, G3, G5 · Precipicio",
+      "full": "Cada vez que caes en el precipicio. Fácil - pierde 1 turno. Tu habitación no se mueve durante ese turno. Difícil - quedas fuera de la partida."
+    },
+    "C3": {
+      "short": "C3 · Miedo",
+      "full": "Con el marcador de Miedo no puedes entrar en una habitación donde haya otra ficha. Si alguien entra en la tuya, pierdes turnos hasta quedarte a solas. Esta espera no se aplica en C3. Devuelve el marcador en E5."
+    },
+    "D5": {
+      "short": "D5 · Cortocircuito",
+      "full": "Una vez por partida. Anuncia la cuenta atrás en voz alta. Cada jugador tiene 20 turnos en fácil o 10 en difícil para salir. Cuenta a partir del turno siguiente de cada jugador. También cuentan los turnos perdidos y los turnos extra de B4. D1 detiene todas las cuentas. Si al terminar tu último turno la cuenta sigue activa y no has salido, quedas fuera de la partida."
+    },
+    "A1": {
+      "short": "A1 · Lesión en el pie",
+      "full": "Con el marcador de Lesión en el pie, mueve la habitación según la tirada. Da tantos pasos como indique el dado sin superar el límite. Fácil - como máximo 3. Difícil - como máximo 2. Devuelve el marcador en E5."
+    },
+    "G2": {
+      "short": "G2 · Telepuerto de corto alcance",
+      "full": "Con este marcador puedes atravesar paredes interiores en tus siguientes turnos. Fácil - tantas veces como te permitan tus pasos. Difícil - una vez por turno. Cada cruce cuesta un paso. Para cambiar de habitación sigues necesitando telepuertos enfrentados."
+    },
+    "D6": {
+      "short": "D6 · Planos de los telepuertos",
+      "full": "Una vez por partida. Fácil - descubre todas las habitaciones ocultas. Todas quedan boca arriba hasta el final de la partida, incluso después de barajarlas por efecto de C5. Difícil - descubre 3 habitaciones ocultas a tu elección hasta el final de este turno. Después pon boca abajo las vacías como siempre."
+    },
+    "C2": {
+      "short": "C2 · Catalejo",
+      "full": "Con el marcador de Catalejo puedes mirar por un telepuerto antes de cruzar. Descubre la habitación de enfrente si hace falta. Aunque coincidan los telepuertos, puedes quedarte en tu habitación. Mirar es gratis. Cruzar cuesta 1 paso."
+    },
+    "A4": {
+      "short": "A4 · Mando de los telepuertos",
+      "full": "Con este marcador eliges en cada turno. Fácil - aplica una de las 6 acciones de habitación o deja la carta como está. Difícil - sigue el dado u omite la acción de la habitación. En ambos niveles la tirada sigue determinando los pasos."
+    },
+    "E3": {
+      "short": "E3 · Pozo de los deseos",
+      "full": "En cada visita. Lleva tu ficha a otra casilla libre. Fácil - puedes elegir una habitación oculta. Si la descubres, debes ocupar una casilla libre de esa habitación. Difícil - elige solo entre las habitaciones que ya están boca arriba. En ambos niveles, si caes en otro artefacto, aplica su efecto de inmediato."
+    },
+    "E5": {
+      "short": "E5 · Botiquín",
+      "full": "En cada visita. Devuelve los marcadores de Lesión en el pie (A1) y Miedo (C3) que tengas. Ambos efectos terminan. Conserva los demás marcadores."
+    },
+    "B4": {
+      "short": "B4 · Cámara lenta",
+      "full": "Cada vez que caes en el artefacto termina tu turno. Antes de pasar el dado, juega de inmediato 3 turnos extra en fácil o 2 en difícil. En cada turno vuelve a tirar, mueve la habitación y la ficha y termina el turno como siempre. Si vuelves a caer aquí en un turno extra, añade la bonificación completa a los turnos que te queden. Permanecer en la casilla no da otro premio."
+    },
+    "D1": {
+      "short": "D1 · Restablecimiento de la energía",
+      "full": "Una vez por partida. Cancela la cuenta atrás de D5 para todos. Si llegas aquí antes de que se active D5, conservas el uso de D1 para más adelante. El cortocircuito cancelado no vuelve a activarse."
+    },
+    "F0": {
+      "short": "F0 · Salida",
+      "full": "Una vez por jugador. Al alcanzar la casilla de salida iluminada, sales del castillo. Gana quien salga primero. Los demás siguen jugando."
+    },
+    "FINISH": {
+      "short": "Fin de la partida",
+      "full": "Tras la primera salida, los demás siguen jugando. La partida termina cuando ya no queda nadie en juego. Quienes hayan sido eliminados no vuelven a jugar."
+    },
+    "REF": {
+      "short": "Guía de direcciones",
+      "full": "Consulta este esquema desde el mismo lado del tablero en todos los turnos."
+    },
+    "S5": {
+      "short": "Prueba una tirada de 5",
+      "full": "Lee las coordenadas como (columna,fila) desde arriba a la izquierda, empezando en 1. Pon B0 boca arriba en el centro y tu ficha en (3,1). Coloca A2 boca abajo justo a la izquierda. Antes de tirar, orienta las cartas de modo que al mostrarlas el código quede abajo a la izquierda. Sale un 5. Gira B0 a la derecha con tu ficha. Desde (3,3) avanza dos veces a la izquierda y dos hacia arriba hasta (1,1). Descubre A2. Los telepuertos coinciden. El paso 5 te lleva a la izquierda, a A2 (3,1). En fácil deja B0 a la vista. En difícil pon B0 boca abajo."
+    }
+  }
+}

@@ -1,0 +1,88 @@
+---
+import { art, base, editions, games, languages, locales } from '../site.mjs';
+import Action from './Action.astro';
+import Rules from './Rules.astro';
+import Rooms from './Rooms.astro';
+import Turn from './Turn.astro';
+
+const { ctx } = Astro.props;
+const { page, lang, book, text, t, home, title, localized } = ctx;
+const { view, game } = page;
+const choices = languages(game);
+const catalog = games.filter(item => languages(item).includes(lang));
+const target = view === 'home' && !page.path ? 'rules/' : ctx.suffix;
+const picker = base + 'lang/?lang=' + lang + '&game=' + game.slug + '&from=' + (page.path ? target : 'qr');
+const back = view === 'card' ? home + 'cards/' : view === 'print' ? home + 'rules/' : home;
+---
+<div id="book" data-theme={game.theme} data-title={title} data-failed={t.failed}>
+  <header>
+    <a class="brand" href={base + 'games/?lang=' + lang} aria-label="OI Games">
+      <img src={art('oi.webp')} alt="" /><span>OI Games</span>
+    </a>
+    {!['home','lang','catalog'].includes(view) && <nav class="sections" aria-label={text.BOOK.short}>
+      <a href={home}>{text.BOOK.short}</a>
+      <a href={home + 'turn/'} aria-current={view === 'turn' ? 'page' : undefined}>{t.start}</a>
+      <a href={home + 'cards/'} aria-current={['cards','card'].includes(view) ? 'page' : undefined}>{t.rooms}</a>
+      <a href={home + 'rules/'} aria-current={view === 'rules' ? 'page' : undefined}>{t.rules}</a>
+    </nav>}
+    {view === 'lang' ?
+      <a class="return" href={home}>{t.back}<i class="chevron" aria-hidden="true"></i></a> :
+      <a class="language" href={picker}><img src={art('languages.svg')} alt="" />{t.language}<i class="chevron" aria-hidden="true"></i></a>}
+  </header>
+  {view !== 'lang' && <noscript><nav class="alternates">
+    {choices.map(l => <a lang={l} href={page.path ? localized(l) : localized(l) + 'rules/'}>{locales[l].language}</a>)}
+  </nav></noscript>}
+  <main>
+    {view === 'home' && <section class="landing">
+      <div class="deck" role="img" aria-label={t.hero}>
+        <img class="card portal" src={art('back.webp')} alt="" />
+        <img class="card chamber" src={art('A2.webp')} alt="" />
+        <img class="card heroes" src={art(game.cover)} alt="" />
+      </div>
+      <div class="introduction">
+        <h1>{text.BOOK.short}</h1>
+        <img src={art('ornament.svg')} alt="" class="ornament" />
+        <p class="goal">{t.goal}</p>
+        <nav class="actions">
+          <Action href={home + 'turn/'} icon="die.svg" kind="btn primary" id="turn">{t.start}</Action>
+          <Action href={home + 'cards/'} icon="magnify" kind="btn secondary">{t.search}</Action>
+          <Action href={home + 'rules/'} icon="book" kind="btn secondary">{t.rules}</Action>
+        </nav>
+        <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
+      </div>
+    </section>}
+    {['lang','catalog'].includes(view) && <section class="center">
+      <div class="world"><img src={art('map.webp')} alt="" width="709" height="417" /></div>
+      <h1>{view === 'lang' ? t.choose : t.catalog}</h1>
+      <img src={art('ornament.svg')} alt="" class="ornament" />
+      {view === 'lang' ? <>
+        {choices.length > 6 && <label class="field" hidden data-enhance><i class="glyph magnify" aria-hidden="true"></i>
+          <input id="lang-search" type="search" placeholder={t.langSearch} aria-label={t.langSearch} /></label>}
+        <nav id="choices">
+          {choices.map(l => <a class="choice" lang={l} hreflang={l} href={localized(l) + 'rules/'} aria-current={l === lang ? 'true' : undefined}>
+            <span>{locales[l].language}</span>{l === lang ? <b>✓</b> : <i class="chevron" aria-hidden="true"></i>}
+          </a>)}
+        </nav>
+        <a href={home} class="btn primary"><img class="mini" src={art(game.cover)} alt="" /><span>{text.BOOK.short}</span><i class="chevron" aria-hidden="true"></i></a>
+        <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
+      </> : <div class="catalog">
+        {catalog.map(item => <a href={base + lang + '/' + item.slug + '/'}>
+          <img class="card" src={art(item.cover)} alt="" />
+          <b>{editions[item.edition].translations[lang].text.BOOK.short}</b>
+        </a>)}
+      </div>}
+    </section>}
+    {!['home', 'lang', 'catalog'].includes(view) && <a class="back" href={back} data-home={home} data-title={text.BOOK.short}>
+      <i class="chevron" aria-hidden="true"></i>
+      <span>{view === 'card' ? t.index : view === 'print' ? t.rules : text.BOOK.short}</span>
+    </a>}
+    {['rules','print'].includes(view) && <Rules ctx={ctx} />}
+    {['cards','card'].includes(view) && <Rooms ctx={ctx} />}
+    {view === 'turn' && <Turn ctx={ctx} />}
+  </main>
+  {['home','catalog'].includes(view) && <footer>
+    <a href="https://www.youtube.com/@oigames_info">YouTube</a>
+    <a href="https://www.instagram.com/oigames.info/">Instagram</a>
+    <a href="https://x.com/oigames_info">X</a>
+  </footer>}
+</div>

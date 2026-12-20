@@ -1,0 +1,84 @@
+---
+import { art } from '../site.mjs';
+import turns from '../data/labyrinth/turns.json';
+import Directions from './Directions.astro';
+import Action from './Action.astro';
+const { ctx } = Astro.props;
+const { t, text, book, home, card } = ctx;
+const setup = ['GOAL', 'BOX', ...book.chapters.setup];
+const position = ([room,x,y]) => room + ' (' + x + ', ' + y + ')';
+const place = ([, x, y]) => 'left:' + [0,19,50,81][x] + '%;top:' + [0,19,50,81][y] + '%';
+const frames = Object.entries(turns).flatMap(([key, states]) => {
+  const [variant, level] = key.split('.');
+  const miss = variant === 'M5';
+  const roll = states.find(s => s.event === 'roll').value;
+  let left = roll;
+  return states.map((state, i) => {
+    const { event, pawn, board, number } = state;
+    const before = states[Math.max(0,i-1)].pawn;
+    const movement = ['','↻','↻','←','←','↑','↑',miss ? '×' : '←',miss ? '↩' : '←','✓'][i];
+    if (number) left = roll - number;
+    const title = t.titles[event === 'back' ? 10 : i];
+    const instruction = event === 'back' ? 9 : miss && event === 'reveal' ? 10 : i;
+    const body = event === 'end' ? text['END.' + level.toUpperCase()].full : t.instructions[instruction];
+    return { key, i, title, body, before, pawn, board, left, movement, count: states.length,
+      showPrev: event === 'step' || event === 'rotate', reveal: event === 'reveal' };
+  });
+});
+---
+<h1>{t.start}</h1>
+<img src={art('ornament.svg')} alt="" class="ornament" />
+<details class="setup"><summary>{t.setup}<i class="chevron" aria-hidden="true"></i></summary>
+  {setup.map(key => <article><h2>{text[key].short}</h2><p>{text[key].full}</p></article>)}
+</details>
+<div id="lesson" hidden data-enhance>
+  <div class="switch" role="group" aria-label={t.level}>
+    {['easy','hard'].map(level => <button data-level={level}><img src={art(level + '.svg')} alt="" />{t[level]}</button>)}
+  </div>
+  <div id="step" aria-live="polite" aria-atomic="true"></div>
+  <div class="controls">
+    <button id="prev" class="btn secondary" aria-label={t.previous}><i class="chevron" aria-hidden="true"></i></button>
+    <button id="next" class="btn primary" data-again={t.again} data-next={t.next} data-roll={t.roll}>
+      <span>{t.roll}</span><i class="chevron" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="under">
+    <button id="repeat" class="sub">{t.startOver}</button>
+    <button id="compare" class="sub" data-match={t.match} data-miss={t.compare}></button>
+  </div>
+  {frames.map(f => <template data-sequence={f.key} data-reveal={f.reveal ? 'yes' : undefined}>
+    <div class="demonstration">
+    <div class="lesson-meta"><span><img src={art('die.svg')} alt="" />{f.i ? t.five : t.turn}</span><b>{f.i ? t.left + ' · ' + f.left : '7 × 7'}</b></div>
+    <div class="board">{['A2','B0'].map(code => {
+      const { faceUp, degrees } = f.board[code];
+      return <figure>
+        <div class="tile">
+          <img class="card" src={art((faceUp ? code : 'back') + '.webp')} style={'transform:rotate(' + (faceUp ? degrees : 0) + 'deg)'} alt={faceUp ? code : t.closed} />
+          {f.pawn[0] === code && <span class="pawn" style={place(f.pawn)} role="img" aria-label={t.marker}></span>}
+          {f.showPrev && f.before[0] === code && <b class="direction" aria-hidden="true" style={place(f.before)}>{f.movement}</b>}
+        </div>
+        <figcaption>{faceUp ? code : t.closed}</figcaption>
+      </figure>;
+    })}</div>
+    <div class="location">{position(f.before)} <b>{f.movement || '·'}</b> {position(f.pawn)}</div>
+    </div>
+    <section class="explain">
+      <div class="progress" role="progressbar" aria-label={t.progress} aria-valuenow={f.i+1} aria-valuemin="1" aria-valuemax={f.count}>
+        {Array.from({ length: f.count }, (_,j) => <i class={j <= f.i ? 'on' : ''}></i>)}
+      </div>
+      <h2>{f.title}</h2><p>{f.body}</p>
+    </section>
+  </template>)}
+</div>
+<noscript><article><h2>{text.S5.short}</h2><p>{text.S5.full}</p><p>{text['GATE.MISS'].full}</p></article></noscript>
+<details class="keys"><summary>{text.REF.short}<i class="chevron" aria-hidden="true"></i></summary>
+  <Directions text={text} /><p>{text.REF.full}</p>
+  {['1','2','3','4','5','6','EDGE'].map(n => <p><b>{text['DIE.' + n].short}</b> {text['DIE.' + n].full}</p>)}
+</details>
+<details class="setup">
+  <summary>{text.GOAL.short}<i class="chevron" aria-hidden="true"></i></summary>
+  {['GATE.EDGE','STEP.OCCUPIED','STOP','END.EASY','END.HARD','F0','FINISH'].map(key =>
+    <article><h2>{text[key].short}</h2><p>{text[key].full}</p></article>)}
+  <Action href={card('F0')}>F0</Action>
+</details>
+<Action href={home + 'rules/'} icon="book">{t.rules}</Action>

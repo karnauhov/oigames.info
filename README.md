@@ -1,6 +1,6 @@
 # OI Games
 
-The [OI Games website](https://www.oigames.info/) provides player support for Labyrinth. This public routing preview contains no playable game, rulebook, shop or production artwork. Preview pages ask search engines to skip indexing.
+The [OI Games website](https://www.oigames.info/) provides player support for Labyrinth. This release candidate includes the rules, a first turn, a printable reference and 49 illustrated rooms in English, Spanish and Ukrainian. Prerelease builds ask search engines to skip indexing.
 
 ## Run locally
 
@@ -26,9 +26,15 @@ Open [the Spanish rules route](http://127.0.0.1:4321/es/labyrinth/rules/) direct
 | `npm test` | Runs check and build. The temporary server binds only to loopback and stops after verification. |
 | `npm run release:check` | After building, checks that preview pages opt out of indexing and stable releases exclude the probe. |
 
-The five routes are `/`, `/lang/`, `/en/labyrinth/rules/`, `/es/labyrinth/rules/` and `/uk/labyrinth/rules/`. Each has its own HTML file. All five pages share the portal icon in `favicon.svg` and the test image in `assets/probe.svg`. The verifier prints a SHA-256 digest of sorted file paths and bytes. Use the same base path when comparing builds.
+The printed entries are `/`, `/lang/` and `/labyrinth/`. Localized pages under `/{en,es,uk}/labyrinth/` include `turn/`, `rules/#turn`, `cards/`, `cards/b4/` and `print/`. The client preserves links from earlier editions including `ua` and the hash routes. The main rules and directory work without JavaScript. At 56em the guide uses two columns. For a case-sensitive Pages deployment, build on Linux to include separate uppercase directories for LANG and LABYRINTH. Windows resolves those spellings to the same files locally. The verifier checks the file list, portal icon, links, fragments and sitemap and prints a SHA-256 digest.
 
 Check the GitHub project path with `SITE_BASE=/oigames.info/ npm test` on Linux. On PowerShell set `$env:SITE_BASE = '/oigames.info/'` before running `npm test`. Keep that value for preview. Clear it with `Remove-Item Env:SITE_BASE` and rebuild to restore the root path. The path base alone does not configure hosting or DNS.
+
+## Preview the lesson locally
+
+The standard build keeps the rules available on their own. To preview the player, build the site first, then run `node scripts/with-lesson.mjs <media-directory> <new-output-directory>` with the same `SITE_BASE`. Use a new local directory outside `dist/`, the source tree and the media directory. Serve that output on localhost with byte ranges enabled for MP4. Open `/en/labyrinth/video/?t=141.5` to try the fifth step.
+
+The input package contains `{en,es,uk}.mp4`, `{en,es,uk}.vtt`, `poster.webp`, `chapters.json` and `files.json`. All tracks share the same timeline. The chapter entries supply times in seconds and localized rule paths, while `files.json` lists the size and SHA-256 of each MP4 under `renditions[locale]`. Only the web renditions, captions, poster and player assets are added to the verified site. Keep masters and intermediate media out of Git.
 
 ## Change the site
 
@@ -55,7 +61,7 @@ See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-sta
 
 ## Code and assets
 
-The Astro scaffold and the three-dot test SVG were made for this repository. No code, fonts, text or artwork were imported from the earlier site. The preview uses system fonts. Third-party dependencies retain their respective licenses.
+The guide uses web copies of the Labyrinth illustrations, the castle map and the six die directions from the printed game. The font licenses for Grenze Gotisch and Cormorant Garamond are distributed in `public/fonts/`. Third-party dependencies retain their respective licenses.
 
 **Code.** No additional reuse license is granted for the original site code. Follow GitHub's terms for public repositories and ask the rights holder before redistribution.
 

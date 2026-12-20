@@ -1,0 +1,936 @@
+{
+  "S5.easy": [
+    {
+      "event": "start",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ]
+    },
+    {
+      "event": "roll",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ],
+      "value": 5
+    },
+    {
+      "event": "rotate",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        3
+      ]
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        2,
+        3
+      ],
+      "number": 1
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        3
+      ],
+      "number": 2
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        2
+      ],
+      "number": 3
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "number": 4
+    },
+    {
+      "event": "reveal",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "portals": [
+        "B",
+        "B"
+      ],
+      "attempt": 5
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "A2",
+        3,
+        1
+      ],
+      "number": 5
+    },
+    {
+      "event": "end",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "A2",
+        3,
+        1
+      ]
+    }
+  ],
+  "M5.easy": [
+    {
+      "event": "start",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ]
+    },
+    {
+      "event": "roll",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ],
+      "value": 5
+    },
+    {
+      "event": "rotate",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        3
+      ]
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        2,
+        3
+      ],
+      "number": 1
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        3
+      ],
+      "number": 2
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        2
+      ],
+      "number": 3
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "number": 4
+    },
+    {
+      "event": "reveal",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "portals": [
+        "B",
+        "."
+      ],
+      "attempt": 5
+    },
+    {
+      "event": "back",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "cost": 1,
+      "number": 5
+    },
+    {
+      "event": "end",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ]
+    }
+  ],
+  "S5.hard": [
+    {
+      "event": "start",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ]
+    },
+    {
+      "event": "roll",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ],
+      "value": 5
+    },
+    {
+      "event": "rotate",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        3
+      ]
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        2,
+        3
+      ],
+      "number": 1
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        3
+      ],
+      "number": 2
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        2
+      ],
+      "number": 3
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "number": 4
+    },
+    {
+      "event": "reveal",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "portals": [
+        "B",
+        "B"
+      ],
+      "attempt": 5
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "A2",
+        3,
+        1
+      ],
+      "number": 5
+    },
+    {
+      "event": "end",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": false
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "A2",
+        3,
+        1
+      ]
+    }
+  ],
+  "M5.hard": [
+    {
+      "event": "start",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ]
+    },
+    {
+      "event": "roll",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 0,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        1
+      ],
+      "value": 5
+    },
+    {
+      "event": "rotate",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        3,
+        3
+      ]
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        2,
+        3
+      ],
+      "number": 1
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        3
+      ],
+      "number": 2
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        2
+      ],
+      "number": 3
+    },
+    {
+      "event": "step",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "number": 4
+    },
+    {
+      "event": "reveal",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "portals": [
+        "B",
+        "."
+      ],
+      "attempt": 5
+    },
+    {
+      "event": "back",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": true
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ],
+      "cost": 1,
+      "number": 5
+    },
+    {
+      "event": "end",
+      "board": {
+        "B0": {
+          "x": 4,
+          "y": 4,
+          "degrees": 90,
+          "faceUp": true
+        },
+        "A2": {
+          "x": 3,
+          "y": 4,
+          "degrees": 180,
+          "faceUp": false
+        }
+      },
+      "pawn": [
+        "B0",
+        1,
+        1
+      ]
+    }
+  ]
+}

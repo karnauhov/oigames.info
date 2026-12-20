@@ -1,3 +1,9 @@
 [
-  { "slug": "labyrinth", "name": "Labyrinth" }
+  {
+    "slug": "labyrinth",
+    "name": "Labyrinth",
+    "cover": "heroes.webp",
+    "edition": "es-4820269920019",
+    "theme": "castle"
+  }
 ]

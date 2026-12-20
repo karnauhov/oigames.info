@@ -1,0 +1,82 @@
+---
+import { art } from '../site.mjs';
+import Action from './Action.astro';
+const { ctx } = Astro.props;
+const { page, book, text, roomName, t, home, card } = ctx;
+const code = page.code || 'B4';
+const codes = Object.keys(book.cards);
+const room = book.cards[code];
+const related = { D5: ['D1','B4'], D1: ['D5'], B4: ['D5'], A1: ['E5'], C3: ['E5'], E5: ['A1','C3'], C5: ['D6'], D6: ['C5'] };
+const group = id => {
+  const { effect, sign } = book.cards[id];
+  return !effect ? 'basic' : sign === 'TOKEN' ? 'special tokens' : 'special';
+};
+const keywords = id => {
+  const { effect, sign } = book.cards[id];
+  return [id, roomName(id), effect ? text[effect].full : t.noEffect, sign && text['SIGN.' + sign].short].filter(Boolean).join(' ');
+};
+const links = code && (related[code] || codes.filter(id => id !== code && room.effect && book.cards[id].effect === room.effect));
+---
+<div class="atlas">
+ <section class="directory">
+  <h1>{t.index}</h1>
+  <img src={art('ornament.svg')} alt="" class="ornament" />
+  <div class="lookup" data-enhance hidden>
+    <label class="field"><i class="glyph magnify" aria-hidden="true"></i>
+      <input type="search" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="64" id="query" placeholder={t.prompt} aria-label={t.prompt} />
+    </label>
+    <div class="filters" role="group" aria-label={t.rooms}>
+      {['all','basic','special','tokens'].map(key =>
+        <button data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>{t[key]}</button>)}
+    </div>
+    <div class="count">
+      <span aria-live="polite">{t.rooms} · <span id="found">{codes.length}</span> / {codes.length}</span>
+      <a href={card('B4')} id="quick">B4 · {roomName('B4')}<i class="chevron" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div class="tiles">
+  <div id="grid">
+    {codes.map((id,i) => <a id={'room-' + id} href={card(id)} aria-current={id === code && page.code ? 'page' : undefined} data-group={group(id)} data-keywords={keywords(id)} aria-label={id + ' · ' + roomName(id)}>
+      <img class="card" src={art(id + '.webp')} alt="" loading={!page.code && i < 9 ? 'eager' : 'lazy'} decoding="async" /><b>{id}</b>
+    </a>)}
+  </div>
+  <div id="empty" class="center" hidden><h2>{t.none}</h2><p>{t.hint}</p><button class="sub">{t.clear}</button></div>
+  </div>
+ </section>
+ <section class="room-info" data-code={code} aria-label={code + ' · ' + roomName(code)}>
+  <div class="room-title"><span class="room-code">{code}</span><h2>{roomName(code)}</h2></div>
+  <img src={art('ornament.svg')} alt="" class="ornament" />
+  <figure class="large">
+    <a class="zoom" href={art(code + '.webp')} aria-label={t.zoom + ' · ' + code}>
+      <img class="card" src={art(code + '.webp')} alt={code + ' · ' + roomName(code)} loading={page.code ? 'eager' : 'lazy'} />
+    </a>
+    {room.effect && <figcaption>{room.cell ? t.cell + ' (' + room.cell + ')' : t.fullRoom} · {text['SIGN.' + room.sign].short.split(' · ').at(-1)}</figcaption>}
+  </figure>
+  <dialog aria-label={code + ' · ' + roomName(code)}>
+    <form method="dialog"><button class="sub">{t.close} ×</button></form>
+    <img class="card" src={art(code + '.webp')} alt={code + ' · ' + roomName(code)} loading="lazy" />
+  </dialog>
+  {code === 'B4' && <div class="levels">
+    {['easy','hard'].map((level,i) => <div><img src={art(level + '.svg')} alt="" /><b>{t[level]}</b><span>{t['extra' + book.bonus[i]]}</span></div>)}
+  </div>}
+  <p>{room.effect ? text[room.effect].full : t.noEffect}</p>
+  {!room.effect && <p>{text['GATE.CROSS'].full}</p>}
+  {code === 'B4' && <details class="example">
+    <summary>{t.example}<i class="chevron" aria-hidden="true"></i></summary>
+    <p>{t.b4a} {t.b4b}</p>
+    <div class="math">{['easy','hard'].map((level,i) => <p>
+      <img src={art(level + '.svg')} alt="" />{t[level]}<b>1 + {book.bonus[i]} = {1 + book.bonus[i]}</b>{t.turnCount}
+    </p>)}</div>
+  </details>}
+  {room.effect && code !== 'B4' && <details class="example">
+    <summary>{text.STOP.short}<i class="chevron" aria-hidden="true"></i></summary>
+    <p>{text.STOP.full}</p><p>{text['SIGN.' + room.sign].full}</p>
+  </details>}
+  {links.length > 0 && <nav class="inline-cards" aria-label={t.related}>
+    {links.map(id => <a href={card(id)}><img class="card" src={art(id + '.webp')} alt="" />{id} · {roomName(id)} <i class="chevron" aria-hidden="true"></i></a>)}
+  </nav>}
+  <Action href={home + 'turn/?via=' + code} icon="die.svg">{t.start}</Action>
+  <Action href={home + 'cards/'} icon="magnify" data-index>{t.index}</Action>
+  <span hidden id="rule-link" data-label={t.rules} data-anchor={'rule-' + (room.effect || 'STEP').toLowerCase()}></span>
+ </section>
+</div>

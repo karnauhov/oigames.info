@@ -1,0 +1,43 @@
+---
+import { art, base, guide, languages, origin, routes } from '../site.mjs';
+import Book from '../components/Book.astro';
+import pkg from '../../package.json';
+
+export function getStaticPaths() {
+  return routes().map(page => ({
+    params: { path: page.path.slice(0, -1) || undefined },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const langs = languages(page.game);
+const primary = guide(page, page.lang || langs[0]);
+const canonical = origin + (page.lang ? primary.localized(primary.lang) : base + (page.alias || page.path));
+const neutral = ['lang','catalog'].includes(page.view);
+---
+<!doctype html>
+<html lang={primary.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{primary.title}</title>
+    {pkg.version.includes('-') && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="description" content={primary.t.goal} />
+    <meta property="og:title" content={primary.title} />
+    <meta property="og:image" content={origin + art(page.game.cover)} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    {langs.map(lang => <link rel="alternate" hreflang={lang} href={neutral ? canonical + '?lang=' + lang : origin + primary.localized(lang)} />)}
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <link rel="preload" href={base + 'fonts/cormorantgaramond.ttf'} as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href={base + 'guide.css'} />
+    <script is:inline defer src={base + 'guide.js'}></script>
+  </head>
+  <body data-base={base} data-lang={page.lang} data-view={page.view} data-alias={page.alias}
+        data-game={page.game.slug} data-available={langs.join(',')} data-suffix={primary.suffix}>
+    <Book ctx={primary} />
+    {!page.lang && langs.slice(1).map(l => (
+      <template data-locale={l}><Book ctx={guide(page, l)} /></template>
+    ))}
+  </body>
+</html>

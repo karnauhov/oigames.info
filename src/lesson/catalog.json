@@ -1,0 +1,44 @@
+{
+  "edition": "es-4820269920019",
+  "duration": 382.3,
+  "languages": { "es": "Español", "en": "English", "uk": "Українська" },
+  "chapters": [
+    [0, "Objetivo y componentes", "Goal and contents", "Мета і склад гри"],
+    [38, "Montaje del tablero", "Setting up the board", "Підготовка поля"],
+    [66.5, "Las seis caras del dado", "The six sides of the die", "Шість граней кубика"],
+    [118.5, "Cómo moverse", "Moving your pawn", "Як рухати фішку"],
+    [141.5, "El quinto paso", "The fifth step", "П’ятий крок"],
+    [186.3, "Los telepuertos", "Teleports", "Телепорти"],
+    [218.8, "Niveles de dificultad", "Difficulty levels", "Рівні складності"],
+    [232.3, "Trampas y marcadores", "Traps and tokens", "Пастки й жетони"],
+    [286.8, "Turnos extra", "Extra turns", "Додаткові ходи"],
+    [311.3, "De D5 a D1", "From D5 to D1", "Від D5 до D1"],
+    [360.3, "La salida", "The exit", "Вихід"]
+  ],
+  "rules": {
+    "story": 0, "setup": 30, "turn": 66.5, "teleports": 186.3, "end": 218.8, "symbols": 286.8,
+    "effects": 232.3, "finish": 360.3, "example": 141.5
+  },
+  "rooms": {
+    "A1": 247.8, "A2": 141.5, "A3": 232.3, "B0": 141.5, "B4": 293.8,
+    "C2": 279.3, "D1": 335.8, "D5": 311.3, "E5": 273.3, "F0": 360.3
+  },
+  "es": {
+    "watch": "Ver cómo se juega", "title": "Cómo jugar", "back": "Volver", "audio": "Audio",
+    "captions": "Subtítulos", "off": "Sin subtítulos", "auto": "Idioma del sitio", "chapters": "Capítulos",
+    "play": "Reproducir", "text": "Leer las reglas", "from": "Ver desde", "error": "No se pudo cargar el vídeo.",
+    "retry": "Reintentar", "ccError": "No se han podido cargar los subtítulos.", "resume": "Continuar", "restart": "Desde el inicio"
+  },
+  "en": {
+    "watch": "Watch how to play", "title": "How to play", "back": "Back", "audio": "Audio",
+    "captions": "Subtitles", "off": "Off", "auto": "Site language", "chapters": "Chapters",
+    "play": "Play", "text": "Read the rules", "from": "Watch from", "error": "The video could not load.",
+    "retry": "Try again", "ccError": "Subtitles could not load.", "resume": "Resume", "restart": "From the start"
+  },
+  "uk": {
+    "watch": "Подивитися, як грати", "title": "Як грати", "back": "Назад", "audio": "Озвучення",
+    "captions": "Субтитри", "off": "Вимкнено", "auto": "Мова сайту", "chapters": "Розділи",
+    "play": "Відтворити", "text": "Читати правила", "from": "Дивитися з", "error": "Не вдалося завантажити відео.",
+    "retry": "Спробувати ще раз", "ccError": "Не вдалося завантажити субтитри.", "resume": "Продовжити", "restart": "Із початку"
+  }
+}

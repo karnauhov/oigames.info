@@ -1,0 +1,59 @@
+.watch-lesson::after,.watch-scene::before,.film-play::before{content:"";display:inline-block;width:0;height:0;border-left:.72em solid currentColor;border-top:.46em solid transparent;border-bottom:.46em solid transparent}
+.watch-lesson{color:var(--teal)}
+.watch-lesson::after{order:-1;margin-left:.23rem;margin-right:.24rem}
+.watch-lesson span{flex:1}
+.watch-scene{display:flex;align-items:center;gap:.55rem;width:fit-content;padding:.6rem .85rem;color:var(--teal);font:700 1rem/1.3 system-ui,sans-serif;border:1px solid var(--line);border-radius:1.55rem;background:#fff7e585;margin:.8rem 0}
+.watch-scene::before{font-size:.84rem}
+.watch-scene:hover,.watch-lesson:hover{background:#fffae9}
+main>h1+.watch-scene{margin-inline:auto}
+#book.film-book{width:min(100%,86rem);min-height:100dvh;margin:0 auto;padding-inline:clamp(.85rem,3vw,3rem)}
+.film-book main{max-width:none;padding-bottom:1.5rem}
+.film-book header{min-height:4.7rem}
+.film-book .film-langs{display:flex;gap:.28rem;flex-wrap:wrap;font:600 .94rem system-ui,sans-serif}
+.film-langs a{padding:.52rem .76rem;border-radius:.35rem}
+.film-langs a[aria-current],.film-langs a:hover{color:#fff3d3;background:var(--teal)}
+.film-heading{display:flex;align-items:center;gap:1rem;margin:1.15rem 0 1.35rem}
+.film-book .back{margin:0;color:var(--teal)}
+.film-heading::after{content:'';flex:1;height:1px;background:var(--line)}
+.film-heading h1{font-size:clamp(1.94rem,3.8vw,3.4rem);text-align:left;margin:0;line-height:1.04}
+.film-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(18rem,25vw,22rem);gap:clamp(1rem,2.1vw,2.6rem)}
+.film-stage{min-width:0}
+/* Keep the subtitle row in place even during silence or with captions disabled. */
+.film-view{
+  --caption-lines:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto calc(var(--caption-lines) * 1.32em + .7em);
+  font:500 clamp(1.03rem,1.48vw,1.38rem)/1.32 system-ui,sans-serif;
+  background:#181412;border:1px solid #29190e;border-radius:.7rem;overflow:hidden;box-shadow:0 6px 14px #48280b35
+}
+@media(max-width:32rem){.film-view{--caption-lines:3}}
+@media(max-width:24rem){.film-view{--caption-lines:4}}
+.film-screen{aspect-ratio:16/9;position:relative}
+.film-screen video,.film-screen>button,.film-screen img{display:block;width:100%;height:100%;position:absolute;inset:0}
+.film-screen img{object-fit:cover}
+.film-screen>button{display:grid;place-items:center}
+.film-screen>button:focus-visible{outline-offset:-6px}
+.film-play{position:relative;display:flex;align-items:center;justify-content:center;gap:.72rem;background:#082f3bec;border:2px solid #e8bc73;box-shadow:0 4px 20px #0009;border-radius:4rem;padding:.85rem 1.45rem;color:#fff4d7;font:700 1.1rem system-ui,sans-serif}
+.film-screen>button:hover .film-play{background:#154c59}
+.film-screen video::cue{color:#fff8e6;background:#171311df}
+#lesson-caption{grid-row:2;display:grid;align-content:safe center;overflow:auto;color:#fff6e2;text-align:center;padding:.35em .6em;white-space:pre-line}
+.film-settings{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:1.12rem 0 .72rem;align-items:flex-end}
+.film-settings label{display:grid;flex:1;gap:.3rem;min-width:min(10rem,100%);font:700 1rem/1.3 system-ui,sans-serif;color:var(--teal)}
+.film-settings select{min-width:0;background:#fff6e0da;color:var(--ink);font:500 1rem/1.25 system-ui,sans-serif;padding:.56rem .45rem;border:1px solid #8e693e;border-radius:.38rem;min-height:44px}
+.film-stage .footlinks{display:flex;gap:.5rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.film-stage .footlinks>*{min-height:42px;padding-block:.4rem;display:flex;align-items:center;color:var(--teal);text-decoration:underline;text-underline-offset:.2em;font:700 1.2rem/1.2 var(--serif)}
+.film-chapters{border-top:2px solid var(--teal);align-self:start}
+.film-chapters h2{margin:.75rem 0 .6rem;font:700 1.65rem/1.2 var(--serif);display:flex;align-items:baseline;justify-content:space-between}
+.film-chapters small{font:600 .84rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.film-chapters button{width:100%;display:flex;gap:.8rem;min-height:43px;align-items:center;text-align:left;padding:.6rem .68rem;border-bottom:1px solid var(--line);font:700 1.16rem/1.2 var(--serif)}
+.film-chapters button small{color:var(--muted)}
+.film-chapters button:hover{background:#fff7e399}
+.film-chapters button[aria-current]{background:var(--teal);color:#fff3d3;border-radius:.34rem}
+.film-chapters button[aria-current] small{color:#ffd68f}
+.film-caption{display:flex;align-items:baseline;gap:.7rem;margin:0 0 .72rem;line-height:1.25;font:700 1.45rem/1.2 var(--serif)}
+.film-caption span:first-child{color:var(--muted);font:600 .88rem system-ui,sans-serif}
+#lesson-message{color:#7d2615;font-weight:bold;margin:.7rem 0}
+@media(max-width:57rem){.film-grid{display:block}.film-chapters{margin-top:1rem}.film-chapters button{font-size:1.18rem;min-height:48px}.film-heading{margin:.9rem 0;gap:.86rem}#book.film-book{max-width:49rem}.film-book header{min-height:4rem}.film-book .brand span{display:none}.film-book .brand img{width:2.55rem}.film-langs a{padding:.63rem .48rem}.film-book .film-langs{gap:0;font-size:.86rem}.film-book .back{font-size:1rem}.film-play{font-size:.98rem;padding:.72rem 1.16rem}.film-settings{gap:.65rem}.film-settings label{min-width:8rem;font-size:.88rem}.film-settings select{font-size:.92rem}.film-caption{font-size:1.2rem}.film-heading h1{font-size:1.95rem}#lesson-caption{white-space:normal}}
+@media(max-width:23rem){.film-book header{flex-wrap:wrap;justify-content:center;gap:.12rem;padding:.4rem 0}.film-langs a{padding:.56rem .36rem}.film-settings label{min-width:100%}}
+@media print{.watch-scene,.watch-lesson{display:none}}
