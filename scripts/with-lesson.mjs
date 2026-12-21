@@ -1,19 +1,21 @@
-// Build an optional, independent static preview from a verified site and reviewed media.
-// The normal release remains untouched. Publish only after the video and the build are approved.
+// Add reviewed web renditions to a fresh Astro build, or preview a separate pack.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, copyFileSync, readdirSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
+import { base, origin } from '../src/site.mjs';
 import { resolve, join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [pack, target] = process.argv.slice(2);
-assert(pack && target, 'Expected a lesson media directory and a new preview directory');
-const out = resolve(target);
+const release = pack === '--release' && !target;
+assert(release || (pack && target), 'Expected --release or a lesson pack and a new preview directory');
 const dist = resolve(root, 'dist');
-const input = resolve(pack);
-assert(!existsSync(out) && !out.startsWith(dist) && !out.startsWith(input));
 const src = join(root, 'src/lesson');
+const out = release ? dist : resolve(target);
+const input = release ? join(src,'web') : resolve(pack);
+if (!release) assert(!existsSync(out) && !out.startsWith(dist) && !out.startsWith(input));
+assert(!existsSync(join(dist,'lesson')), 'Start with a fresh Astro build');
 const data = JSON.parse(readFileSync(join(src, 'catalog.json')));
 const locales = Object.keys(data.languages);
 const files = JSON.parse(readFileSync(join(input, 'files.json')));
@@ -23,8 +25,6 @@ const media = 'lesson/';
 const site = locale => locale + '/labyrinth/';
 const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
 const lessonTitle = {es:'Laberinto',en:'Labyrinth',uk:'Лабіринт'};
-const base = process.env.SITE_BASE || '/';
-assert(['/', '/oigames.info/'].includes(base));
 const css = '<link rel="stylesheet" href="'+base+media+'player.css">';
 const script = (obj,name) => '<script type="application/json" id="lesson-data">'+toJSON(obj)+'</script><script defer src="'+base+media+name+'.js"></script>';
 const setup = {rooms:data.rooms,rules:data.rules,demo:scenes.find(s=>s.id==='demo').time};
@@ -59,19 +59,25 @@ function copySite(dir) {
   for (const name of readdirSync(dir)) {
     const path=join(dir,name);
     const f=lstatSync(path);
-    if(f.isDirectory()){copySite(path);continue;}
+    if(f.isDirectory()){if(path!==join(out,'lesson'))copySite(path);continue;}
     assert(f.isFile() && f.nlink===1);
     const rel=relative(dist,path);
-    if(name!=='index.html'){output(rel,readFileSync(path));continue;}
+    if(name!=='index.html'){if(!release)output(rel,readFileSync(path));continue;}
     let html=readFileSync(path,'utf8');
     assert(html.includes('href="'+base+'guide.css"'));
     if(/data-view="(home|rules|turn|card|cards)"/.test(html)&&html.includes('data-game="labyrinth"')){
       html=html.replace('</head>',css+script(setup,'entry')+'</head>');
     }
-    output(rel,html);
+    if(release)writeFileSync(path,html);
+    else output(rel,html);
   }
 }
 copySite(dist);
+const videoURL=l=>origin+base+site(l)+'video/';
+const alternates=locales.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+videoURL(l)+'">').join('');
+const sitemap=join(out,'sitemap.xml');
+const links=locales.map(l=>'<url><loc>'+videoURL(l)+'</loc></url>').join('\n');
+writeFileSync(sitemap,readFileSync(sitemap,'utf8').replace('</urlset>',links+'\n</urlset>'));
 for (const [i,l] of locales.entries()) {
   const t=data[l], path=base+site(l);
   const title=lessonTitle[l]+' · '+t.title;
@@ -84,6 +90,9 @@ for (const [i,l] of locales.entries()) {
   const page=`<!doctype html><html lang="${l}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | OI Games</title><meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="${videoURL(l)}">${alternates}
+<meta property="og:title" content="${title} | OI Games"><meta property="og:url" content="${videoURL(l)}">
+<meta property="og:image" content="${origin+base+media}poster.webp">
 <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
 <link rel="stylesheet" href="${base}guide.css">${css}${script(settings,'player')}</head>
 <body><div id="book" class="film-book"><header>
@@ -108,4 +117,4 @@ for (const [i,l] of locales.entries()) {
 </div></main></div></body></html>`;
   output(site(l)+'video/index.html',page);
 }
-console.log('Lesson preview',out,files.mix);
+console.log('Lesson',out,files.mix);

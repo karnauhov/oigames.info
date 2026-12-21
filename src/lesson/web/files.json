@@ -1,0 +1,21 @@
+{
+  "picture": "clean-v2.mp4",
+  "mix": "layers-v2",
+  "renditions": {
+    "es": {
+      "size": 47479045,
+      "initBytes": 414744,
+      "sha256": "d95813b3b405c163ee8343799d6a75564b527422b57d695fe611be987a9d74e7"
+    },
+    "en": {
+      "size": 47485055,
+      "initBytes": 414744,
+      "sha256": "6708ef979506de1f87f3994659651a9bd4c96b31a0f765b1b1d21c37285c5e64"
+    },
+    "uk": {
+      "size": 47469314,
+      "initBytes": 414744,
+      "sha256": "14d416c4e6ffe281b63dad20794949888a2bf56c59744f3b84f7c5493905dd97"
+    }
+  }
+}

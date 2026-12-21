@@ -1,0 +1,299 @@
+[
+  {
+    "id": "intro",
+    "time": 0.0,
+    "path": "{lang}/labyrinth/rules/#story",
+    "rule": "GOAL",
+    "label": "Цель и состав игры"
+  },
+  {
+    "id": "exit",
+    "time": 7.5,
+    "path": "{lang}/labyrinth/cards/f0/",
+    "rule": "F0"
+  },
+  {
+    "id": "box",
+    "time": 15.0,
+    "path": "{lang}/labyrinth/rules/#story",
+    "rule": "BOX"
+  },
+  {
+    "id": "tokens",
+    "time": 22.0,
+    "path": "{lang}/labyrinth/rules/#story",
+    "rule": "BOX"
+  },
+  {
+    "id": "level",
+    "time": 30.0,
+    "path": "{lang}/labyrinth/rules/#setup",
+    "rule": "SET.LEVEL"
+  },
+  {
+    "id": "center",
+    "time": 38.0,
+    "path": "{lang}/labyrinth/rules/#setup",
+    "rule": "SET.CENTER",
+    "label": "Сборка поля 7 × 7"
+  },
+  {
+    "id": "pawns",
+    "time": 45.0,
+    "path": "{lang}/labyrinth/rules/#setup",
+    "rule": "SET.CENTER"
+  },
+  {
+    "id": "shuffle",
+    "time": 52.0,
+    "path": "{lang}/labyrinth/rules/#setup",
+    "rule": "SET.SHUFFLE"
+  },
+  {
+    "id": "grid",
+    "time": 58.5,
+    "path": "{lang}/labyrinth/rules/#setup",
+    "rule": "SET.GRID"
+  },
+  {
+    "id": "turn",
+    "time": 66.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "TURN",
+    "label": "Ход и грани кубика"
+  },
+  {
+    "id": "direction1",
+    "time": 74.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.1"
+  },
+  {
+    "id": "direction2",
+    "time": 81.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.2"
+  },
+  {
+    "id": "direction3",
+    "time": 88.0,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.3"
+  },
+  {
+    "id": "direction4",
+    "time": 92.0,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.4"
+  },
+  {
+    "id": "direction5",
+    "time": 99.0,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.5"
+  },
+  {
+    "id": "direction6",
+    "time": 105.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.6"
+  },
+  {
+    "id": "edge",
+    "time": 111.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "DIE.EDGE"
+  },
+  {
+    "id": "mistake",
+    "time": 118.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "STEP",
+    "label": "Ошибки при движении"
+  },
+  {
+    "id": "occupied",
+    "time": 125.0,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "STEP.OCCUPIED"
+  },
+  {
+    "id": "backtrack",
+    "time": 132.5,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "STEP.RETURN"
+  },
+  {
+    "id": "demo",
+    "time": 141.5,
+    "path": "{lang}/labyrinth/turn/",
+    "rule": "S5",
+    "label": "Пятый шаг и стена",
+    "boundaries": {
+      "exit": 170.53,
+      "return": 181.46
+    }
+  },
+  {
+    "id": "edgegate",
+    "time": 186.3,
+    "path": "{lang}/labyrinth/rules/#teleports",
+    "rule": "GATE.EDGE",
+    "label": "Переход между комнатами"
+  },
+  {
+    "id": "s2swap",
+    "time": 192.3,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "TURN"
+  },
+  {
+    "id": "s2step",
+    "time": 200.8,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "STEP"
+  },
+  {
+    "id": "s2open",
+    "time": 205.8,
+    "path": "{lang}/labyrinth/rules/#teleports",
+    "rule": "GATE.OPEN"
+  },
+  {
+    "id": "s2cross",
+    "time": 212.3,
+    "path": "{lang}/labyrinth/rules/#teleports",
+    "rule": "GATE.CROSS"
+  },
+  {
+    "id": "easy",
+    "time": 218.8,
+    "path": "{lang}/labyrinth/rules/#end",
+    "rule": "END.EASY",
+    "label": "Два уровня сложности"
+  },
+  {
+    "id": "hard",
+    "time": 224.8,
+    "path": "{lang}/labyrinth/rules/#end",
+    "rule": "END.HARD"
+  },
+  {
+    "id": "t2swap",
+    "time": 232.3,
+    "path": "{lang}/labyrinth/rules/#turn",
+    "rule": "TURN",
+    "label": "Ловушка и жетоны"
+  },
+  {
+    "id": "t2flip",
+    "time": 239.3,
+    "path": "{lang}/labyrinth/rules/#teleports",
+    "rule": "GATE.CROSS"
+  },
+  {
+    "id": "t2stop",
+    "time": 247.8,
+    "path": "{lang}/labyrinth/rules/#effects",
+    "rule": "STOP"
+  },
+  {
+    "id": "trap",
+    "time": 255.8,
+    "path": "{lang}/labyrinth/cards/a1/",
+    "rule": "A1"
+  },
+  {
+    "id": "limit",
+    "time": 264.8,
+    "path": "{lang}/labyrinth/cards/a1/",
+    "rule": "A1"
+  },
+  {
+    "id": "heal",
+    "time": 273.3,
+    "path": "{lang}/labyrinth/cards/e5/",
+    "rule": "E5"
+  },
+  {
+    "id": "spy",
+    "time": 279.3,
+    "path": "{lang}/labyrinth/cards/c2/",
+    "rule": "C2"
+  },
+  {
+    "id": "repeat",
+    "time": 286.8,
+    "path": "{lang}/labyrinth/rules/#symbols",
+    "rule": "SIGN.EVERY",
+    "label": "Дополнительные ходы"
+  },
+  {
+    "id": "b4",
+    "time": 293.8,
+    "path": "{lang}/labyrinth/cards/b4/",
+    "rule": "B4"
+  },
+  {
+    "id": "bonus",
+    "time": 302.3,
+    "path": "{lang}/labyrinth/cards/b4/",
+    "rule": "B4"
+  },
+  {
+    "id": "d5",
+    "time": 311.3,
+    "path": "{lang}/labyrinth/cards/d5/",
+    "rule": "D5",
+    "label": "Отсчёт D5 и отмена D1"
+  },
+  {
+    "id": "count",
+    "time": 318.3,
+    "path": "{lang}/labyrinth/cards/d5/",
+    "rule": "D5"
+  },
+  {
+    "id": "example",
+    "time": 327.3,
+    "path": "{lang}/labyrinth/cards/d5/",
+    "rule": "D5"
+  },
+  {
+    "id": "cancel",
+    "time": 335.8,
+    "path": "{lang}/labyrinth/cards/d1/",
+    "rule": "D1"
+  },
+  {
+    "id": "early",
+    "time": 345.3,
+    "path": "{lang}/labyrinth/cards/d1/",
+    "rule": "D1"
+  },
+  {
+    "id": "timeout",
+    "time": 353.3,
+    "path": "{lang}/labyrinth/cards/d5/",
+    "rule": "D5"
+  },
+  {
+    "id": "finish",
+    "time": 360.3,
+    "path": "{lang}/labyrinth/cards/f0/",
+    "rule": "F0",
+    "label": "Выход из лабиринта"
+  },
+  {
+    "id": "winner",
+    "time": 368.3,
+    "path": "{lang}/labyrinth/rules/#finish",
+    "rule": "FINISH"
+  },
+  {
+    "id": "index",
+    "time": 375.3,
+    "path": "{lang}/labyrinth/cards/",
+    "rule": "BOOK"
+  }
+]

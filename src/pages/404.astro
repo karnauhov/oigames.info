@@ -1,0 +1,26 @@
+---
+import { base, featured, guide, languages } from '../site.mjs';
+import Recovery from '../components/Recovery.astro';
+
+const langs = languages(featured);
+const page = { view: 'missing', game: featured };
+const primary = guide(page, langs[0]);
+---
+<!doctype html>
+<html lang={primary.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>404 - {primary.t.missing} - OI Games</title>
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <link rel="stylesheet" href={base + 'guide.css'} />
+    <script is:inline defer src={base + 'guide.js'}></script>
+  </head>
+  <body data-base={base} data-view="missing" data-game={featured.slug} data-available={langs.join(',')}>
+    <Recovery ctx={primary} />
+    {langs.slice(1).map(lang => (
+      <template data-locale={lang}><Recovery ctx={guide(page, lang)} /></template>
+    ))}
+  </body>
+</html>

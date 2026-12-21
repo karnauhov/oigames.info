@@ -1,6 +1,6 @@
 # OI Games
 
-The [OI Games website](https://www.oigames.info/) provides player support for Labyrinth. This release candidate includes the rules, a first turn, a printable reference and 49 illustrated rooms in English, Spanish and Ukrainian. Prerelease builds ask search engines to skip indexing.
+The [OI Games website](https://www.oigames.info/) provides player support for Labyrinth. This release candidate includes the rules, a first turn, a printable reference, 49 illustrated rooms and a video lesson in English, Spanish and Ukrainian. Prerelease builds ask search engines to skip indexing.
 
 ## Run locally
 
@@ -30,11 +30,11 @@ The printed entries are `/`, `/lang/` and `/labyrinth/`. Localized pages under `
 
 Check the GitHub project path with `SITE_BASE=/oigames.info/ npm test` on Linux. On PowerShell set `$env:SITE_BASE = '/oigames.info/'` before running `npm test`. Keep that value for preview. Clear it with `Remove-Item Env:SITE_BASE` and rebuild to restore the root path. The path base alone does not configure hosting or DNS.
 
-## Preview the lesson locally
+## Video lesson and missing links
 
-The standard build keeps the rules available on their own. To preview the player, build the site first, then run `node scripts/with-lesson.mjs <media-directory> <new-output-directory>` with the same `SITE_BASE`. Use a new local directory outside `dist/`, the source tree and the media directory. Serve that output on localhost with byte ranges enabled for MP4. Open `/en/labyrinth/video/?t=141.5` to try the fifth step.
+Use `npm run build` and `npm run preview` to test the complete site. The build adds the player after Astro generates the rules. The development server alone shows only the rules. Open `/en/labyrinth/video/?t=141.5` to try the fifth step. The player loads one rendition on demand. Check byte ranges, captions, language changes and the return link after publication. An unknown path must return HTTP 404 with room search, rules and game links. The error page stays out of the sitemap.
 
-The input package contains `{en,es,uk}.mp4`, `{en,es,uk}.vtt`, `poster.webp`, `chapters.json` and `files.json`. All tracks share the same timeline. The chapter entries supply times in seconds and localized rule paths, while `files.json` lists the size and SHA-256 of each MP4 under `renditions[locale]`. Only the web renditions, captions, poster and player assets are added to the verified site. Keep masters and intermediate media out of Git.
+The reviewed package in `src/lesson/web/` contains `{en,es,uk}.mp4`, `{en,es,uk}.vtt`, `poster.webp`, `chapters.json` and `files.json`. All tracks share the same timeline. The chapter entries supply times in seconds and localized rule paths, while `files.json` lists the size and SHA-256 of each MP4 under `renditions[locale]`. Only web renditions, captions, poster and player assets are added to the verified site. Keep masters and intermediate media out of Git. To try a different pack outside the release, run `npx --no-install astro build` followed by `node scripts/with-lesson.mjs <media-directory> <new-output-directory>` with the same `SITE_BASE`. Use a new location outside `dist/`, the source tree and the media directory. Rebuild with `npm test` afterwards.
 
 ## Change the site
 

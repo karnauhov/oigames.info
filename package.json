@@ -13,7 +13,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "preview": "astro preview --host 127.0.0.1",
     "check": "node scripts/check.mjs && node --test tests/*.test.mjs",
-    "build": "node scripts/check.mjs && astro build && node scripts/verify.mjs",
+    "build": "node scripts/check.mjs && astro build && node scripts/with-lesson.mjs --release && node scripts/verify.mjs",
     "verify": "node scripts/verify.mjs",
     "test": "npm run check && npm run build",
     "release:check": "node scripts/release.mjs"

@@ -5,6 +5,8 @@ import { parse } from 'parse5';
 import { preview } from 'astro';
 import { base, origin, routes } from '../src/site.mjs';
 import { assets, pages } from './check.mjs';
+import lesson from '../src/lesson/catalog.json' with { type: 'json' };
+import media from '../src/lesson/web/files.json' with { type: 'json' };
 
 function files(dir, prefix = '') {
   assert(lstatSync(dir).isDirectory(), 'Not a directory ' + dir);
@@ -21,13 +23,18 @@ function *elements(node) {
   for (const child of node.childNodes ?? []) yield* elements(child);
   if (node.content) yield* elements(node.content);
 }
-const paths = [...pages, ...assets, 'sitemap.xml'];
-const fileOf = p => pages.includes(p) ? p + 'index.html' : p;
+const languages = Object.keys(lesson.languages);
+assert.deepEqual([...languages].sort(), ['en','es','uk']);
+const videos = languages.map(lang => lang + '/labyrinth/video/');
+const player = ['entry.js','player.js','player.css'];
+const lessonFiles = [...player, 'poster.webp', ...languages.flatMap(l => [l+'.mp4', l+'.vtt'])].map(s => 'lesson/'+s);
+const paths = [...pages, ...assets, ...lessonFiles, ...videos, '404.html', 'sitemap.xml'];
+const fileOf = p => pages.includes(p) || videos.includes(p) ? p + 'index.html' : p;
 const expected = paths.map(fileOf).sort();
 assert.deepEqual(files('public').sort(), [...assets].sort(), 'Unreviewed public files');
 assert.deepEqual(files('dist').sort(), expected, 'Unexpected or missing output files');
 const external = ['https://www.youtube.com/@oigames_info','https://www.instagram.com/oigames.info/','https://x.com/oigames_info'];
-const map = routes();
+const map = [...routes(), ...videos.map((path,i) => ({path,lang:languages[i],view:'video'}))];
 const sitemap = readFileSync('dist/sitemap.xml','utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]),
   map.filter(p => !p.alias).map(p => origin + base + p.path));
@@ -37,6 +44,16 @@ let links = 0;
 for (const file of expected) {
   const data = readFileSync('dist/' + file);
   hash.update(file).update('\0').update(data).update('\0');
+  if (lessonFiles.includes(file)) {
+    const name = file.slice('lesson/'.length);
+    assert.deepEqual(data,readFileSync('src/lesson/' + (player.includes(name) ? '' : 'web/') + name), file);
+    if (name.endsWith('.mp4')) {
+      const meta = media.renditions[name.split('.')[0]];
+      assert.equal(data.length,meta.size);
+      assert.equal(createHash('sha256').update(data).digest('hex'),meta.sha256);
+    }
+    continue;
+  }
   if (assets.includes(file)) {
     assert.deepEqual(data, readFileSync('public/' + file), 'Changed asset ' + file);
     if (file === 'favicon.svg') assert.equal(createHash('sha256').update(data).digest('hex'),
@@ -44,7 +61,8 @@ for (const file of expected) {
     continue;
   }
   if (file === 'sitemap.xml') continue;
-  const page = map.find(p => fileOf(p.path) === file);
+  const missing = file === '404.html';
+  const page = missing ? {path:file,view:'missing'} : map.find(p => fileOf(p.path) === file);
   const html = data.toString('utf8');
   assert(!/localhost:|127\.0\.0\.1|[A-Z]:[\\/]|private\/input|[?&]sample=/.test(html), file);
   const nodes = [...elements(parse(html))];
@@ -52,14 +70,33 @@ for (const file of expected) {
   const rel = type => nodes.filter(([n,a]) => n === 'link' && a.rel === type).map(([,a]) => a);
   assert.deepEqual(attrs('html','lang'), [page.lang || 'en'], file);
   assert.deepEqual(rel('icon'), [{rel:'icon',type:'image/svg+xml',href:base+'favicon.svg'}], file);
-  assert.equal(rel('canonical').length,1,file);
-  assert.equal(rel('alternate').length,3,file);
-  assert.deepEqual(attrs('script','src'), [base+'guide.js'],file);
-  assert(!nodes.some(([n,a]) => ['iframe','base','object','embed'].includes(n) || n==='form' && a.method!=='dialog'),file);
+  if (missing) {
+    assert.deepEqual(attrs('form','action').sort(), languages.map(l=>base+l+'/labyrinth/cards/').sort());
+    assert.deepEqual(attrs('input','name'),['q','q','q']);
+    assert(nodes.some(([n,a]) => n==='meta' && a.name==='robots' && a.content==='noindex,nofollow'));
+  } else {
+    const canon = rel('canonical');
+    assert.equal(canon.length,1,file);
+    const og = property => nodes.filter(([n,a]) => n==='meta' && a.property==='og:'+property).map(([,a])=>a.content);
+    assert.deepEqual(og('url'), [canon[0].href], file);
+    assert.deepEqual(og('image'), [origin+base+(page.view==='video'?'lesson/poster.webp':'art/'+page.game.cover)], file);
+    assert.deepEqual(rel('alternate').map(a=>a.hreflang).sort(),[...languages].sort(),file);
+    if (!page.alias) assert.equal(canon[0].href,origin+base+page.path,file);
+  }
+  const scripts = attrs('script','src').filter(Boolean);
+  const withLesson = ['home','rules','turn','cards','card'].includes(page.view) && page.game.slug==='labyrinth';
+  assert.deepEqual(scripts, page.view==='video' ? [base+'lesson/player.js'] :
+    [base+'guide.js', ...(withLesson ? [base+'lesson/entry.js'] : [])], file);
+  if (page.view==='video') {
+    assert.deepEqual(attrs('video','preload'),['none']);
+    assert.deepEqual(attrs('button','data-second').filter(Boolean),lesson.chapters.map(c=>String(c[0])));
+  }
+  assert(!nodes.some(([n,a]) => ['iframe','base','object','embed'].includes(n) ||
+    n==='form' && a.method!=='dialog' && !(missing && a.method==='get')),file);
   ids.set(page.path,new Set(nodes.map(([,a])=>a.id).filter(Boolean)));
   for (const [n,a] of nodes) {
     if (n === 'img') assert('alt' in a,file);
-    const ref = a.src ?? a.href ?? (a.property === 'og:image' ? a.content : null);
+    const ref = a.src ?? a.href ?? a.action ?? (a.property === 'og:image' ? a.content : null);
     if (ref == null) continue;
     links++;
     if (external.includes(ref)) continue;
@@ -82,7 +119,7 @@ try {
     for (const url of path.endsWith('/') ? [path,path.slice(0,-1)] : [path]) {
       const response = await fetch(local + url);
       assert.equal(response.status,200,url);
-      if (pages.includes(path)) assert(response.headers.get('content-type').startsWith('text/html'));
+      if (file.endsWith('.html')) assert(response.headers.get('content-type').startsWith('text/html'));
       assert.deepEqual(Buffer.from(await response.arrayBuffer()),readFileSync('dist/'+file),url);
     }
   }
@@ -90,5 +127,5 @@ try {
     assert.equal((await fetch(local+path)).status,404,path);
   if (process.platform === 'linux') for (const path of ['EN/labyrinth/rules/','Favicon.svg'])
     assert.equal((await fetch(local+path)).status,404,path);
-  console.log('Verified',process.platform,base,pages.length,'pages',assets.length,'assets',links,'links',hash.digest('hex'));
+  console.log('Verified',process.platform,base,pages.length+videos.length+1,'pages',assets.length+lessonFiles.length,'assets',links,'links',hash.digest('hex'));
 } finally { await server.stop(); }

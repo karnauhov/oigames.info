@@ -261,12 +261,12 @@ dialog .sub{margin:0 0 0 auto}
  footer a:hover,.language:hover,.return:hover{color:var(--teal);text-decoration:underline}
 
  /* The two halves of the cover share one sheet and its central fold. */
- [data-view=home] #book,[data-view=lang] #book,[data-view=catalog] #book{
+ [data-view=home] #book,[data-view=lang] #book,[data-view=catalog] #book,[data-view=missing] #book{
    display:flex;flex-direction:column;isolation:isolate;
    background:linear-gradient(90deg,transparent 42%,#fff5cd38 46%,#7548230d 48.8%,#61381d35 49.9%,
      #5c37192b 50%,#71452612 50.6%,#fff7dd4d 54%,transparent 60%),var(--page);
  }
- :is([data-view=home],[data-view=lang],[data-view=catalog]) main{
+ :is([data-view=home],[data-view=lang],[data-view=catalog],[data-view=missing]) main{
    width:100%;flex:1;display:grid;align-items:center;padding:clamp(1.2rem,4vh,4rem) 0;
  }
  .landing,main>section.center{

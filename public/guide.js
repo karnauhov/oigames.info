@@ -20,6 +20,7 @@
   const home = base + active + '/' + game + '/';
 
   function legacy() {
+    if (view === 'missing') return false;
     const hash = location.hash;
     const match = /^#\/rules(?:\/labyrinth)?\/?(?:\?(.*))?$/i.exec(hash);
     if (alias === 'legacy' || (location.pathname === base && match)) {

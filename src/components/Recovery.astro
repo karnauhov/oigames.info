@@ -1,0 +1,26 @@
+---
+import { art, base } from '../site.mjs';
+import Action from './Action.astro';
+const { t, home, text, lang } = Astro.props.ctx;
+---
+<div id="book" data-title={'404 - ' + t.missing + ' - OI Games'} data-failed={t.failed}>
+  <header>
+    <a class="brand" href={base}><img src={art('oi.webp')} alt="" /><span>OI Games</span></a>
+    <a class="language" href={base + 'lang/'}><img src={art('languages.svg')} alt="" />{t.language}<i class="chevron" aria-hidden="true"></i></a>
+  </header>
+  <main>
+    <section class="center">
+      <div class="world"><img src={art('map.webp')} alt="" width="709" height="417" /></div>
+      <h1>404 · {t.missing}</h1>
+      <img src={art('ornament.svg')} alt="" class="ornament" />
+      <form class="actions" role="search" method="get" action={home + 'cards/'}>
+        <label class="field"><i class="glyph magnify" aria-hidden="true"></i>
+          <input name="q" type="search" placeholder={t.prompt} aria-label={t.prompt} maxlength="64" />
+        </label>
+        <button class="btn primary" type="submit"><span>{t.search}</span><i class="chevron" aria-hidden="true"></i></button>
+        <Action href={home + 'rules/'} kind="btn secondary" icon="book">{text.BOOK.short} · {t.rules}</Action>
+      </form>
+      <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
+    </section>
+  </main>
+</div>
