@@ -1,0 +1,54 @@
+---
+import { art, base, editions, games, languages, locales } from '../site.mjs';
+import SocialLinks from './SocialLinks.astro';
+
+const { ctx } = Astro.props;
+const { lang, t, title, page } = ctx;
+const catalog = games.filter(item => languages(item).includes(lang));
+---
+<div id="book" data-title={title} data-failed={t.failed}>
+  <header>
+    <a class="brand" href={base + 'games/?lang=' + lang}>
+      <img src={art('oi.webp')} width="60" height="60" alt="" />
+      OI Games
+    </a>
+    <nav aria-label={t.choose}>
+      {languages(page.game).map(code => (
+        <a lang={code} hreflang={code} href={base + 'games/?lang=' + code}
+           aria-current={code === lang ? 'page' : undefined} aria-label={locales[code].language}>
+          <span>{locales[code].language}</span>
+          <b aria-hidden="true">{code.toUpperCase()}</b>
+        </a>
+      ))}
+    </nav>
+  </header>
+  <main>
+    <h1>{t.catalog}</h1>
+    {catalog.map(item => {
+      const { BOOK } = editions[item.edition].translations[lang].text;
+      const url = base + lang + '/' + item.slug + '/';
+      return (
+        <article>
+          {item.banner ?
+            <img class="scene" src={art(item.banner)}
+                 srcset={art(item.banner) + ' 1200w, ' + art(item.bannerLarge) + ' 2400w'}
+                 sizes="(max-width: 46rem) 155vw, (max-width: 84rem) 92vw, 76rem"
+                 width="1200" height="480" alt="" /> :
+            <img class="cover" src={art(item.cover)} alt="" />}
+          <div class="copy">
+            <h2>{BOOK.short}</h2>
+            <p>{item.summary?.[lang] ?? BOOK.full}</p>
+            <a class="guide" href={url}>
+              {t.gameGuide}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </main>
+  <SocialLinks />
+</div>

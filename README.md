@@ -26,7 +26,7 @@ Open [the Spanish rules route](http://127.0.0.1:4321/es/labyrinth/rules/) direct
 | `npm test` | Runs check and build. The temporary server binds only to loopback and stops after verification. |
 | `npm run release:check` | After building, checks that preview pages opt out of indexing and stable releases exclude the probe. |
 
-The printed entries are `/`, `/lang/` and `/labyrinth/`. Localized pages under `/{en,es,uk}/labyrinth/` include `turn/`, `rules/#turn`, `cards/`, `cards/b4/` and `print/`. The client preserves links from earlier editions including `ua` and the hash routes. The main rules and directory work without JavaScript. At 56em the guide uses two columns. For a case-sensitive Pages deployment, build on Linux to include separate uppercase directories for LANG and LABYRINTH. Windows resolves those spellings to the same files locally. The verifier checks the file list, portal icon, links, fragments and sitemap and prints a SHA-256 digest.
+The printed entries are `/`, `/lang/` and `/labyrinth/`. Localized pages under `/{en,es,uk}/labyrinth/` include `turn/`, `rules/#turn`, `cards/`, `cards/b4/` and `print/`. The client preserves links from earlier editions including `ua` and the hash routes. The main rules and directory work without JavaScript. At 56em the guide uses two columns. For a case-sensitive Pages deployment, build on Linux to include separate uppercase directories for LANG and LABYRINTH. Windows resolves those spellings to the same files locally. The verifier checks the file list, OI Games favicon, links, fragments and sitemap and prints a SHA-256 digest.
 
 Check the GitHub project path with `SITE_BASE=/oigames.info/ npm test` on Linux. On PowerShell set `$env:SITE_BASE = '/oigames.info/'` before running `npm test`. Keep that value for preview. Clear it with `Remove-Item Env:SITE_BASE` and rebuild to restore the root path. The path base alone does not configure hosting or DNS.
 
@@ -60,6 +60,10 @@ Failed checks stop deployment. Cancel an active run from its Actions page. If de
 See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). The site is for player support. Keep checkout, payments and account collection off this site.
 
 ## Code and assets
+
+The [OI Games master](brand/oi-games.png) is a transparent 1254 × 1254 PNG. The [site logo](public/art/oi.webp) and [favicon](public/favicon.png) use the same artwork. The logo and [night portal](public/art/portal-2400.webp) were created with OpenAI ImageGen for OIG18. Only optimized copies ship with the site. The game guide keeps its printed artwork.
+
+The profile links use the [YouTube icon](https://www.youtube.com/howyoutubeworks/resources/brand-resources/), [Instagram touch icon](https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp) and [X logo](https://about.x.com/en/who-we-are/brand-toolkit). Each mark belongs to its respective owner and is subject to that owner's brand guidelines.
 
 The guide uses web copies of the Labyrinth illustrations, the castle map and the six die directions from the printed game. The font licenses for Grenze Gotisch and Cormorant Garamond are distributed in `public/fonts/`. Third-party dependencies retain their respective licenses.
 

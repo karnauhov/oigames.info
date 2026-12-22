@@ -77,7 +77,7 @@ export function guide(page, lang) {
   const home = base + lang + '/' + game.slug + '/';
   return {
     page, lang, book, text, titles, t, roomName, home, suffix,
-    title: [title, text.BOOK.short, 'OI Games'].filter(Boolean).join(' - '),
+    title: [title, view !== 'catalog' && text.BOOK.short, 'OI Games'].filter(Boolean).join(' - '),
     card: id => home + 'cards/' + id.toLowerCase() + '/',
     localized: l => base + l + '/' + game.slug + '/' + suffix,
   };

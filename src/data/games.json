@@ -3,6 +3,13 @@
     "slug": "labyrinth",
     "name": "Labyrinth",
     "cover": "heroes.webp",
+    "banner": "portal-1200.webp",
+    "bannerLarge": "portal-2400.webp",
+    "summary": {
+      "en": "Explore 49 shifting rooms, step through portals and race to find the castle exit.",
+      "es": "Explora 49 habitaciones que cambian de lugar, cruza portales y encuentra la salida del castillo antes que tus rivales.",
+      "uk": "Досліджуйте 49 кімнат, що змінюють розташування, проходьте крізь портали й першими знайдіть вихід із замку."
+    },
     "edition": "es-4820269920019",
     "theme": "castle"
   }

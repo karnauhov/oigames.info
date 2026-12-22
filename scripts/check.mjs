@@ -8,7 +8,9 @@ const fixed = ['','lang/','games/','labyrinth/','rules/','rules/labyrinth/','ua/
 if (process.platform !== 'win32') fixed.push('LANG/','LABYRINTH/');
 export const pages = routes().map(p => p.path);
 export const image = 'assets/probe.svg';
-export const assets = ['favicon.svg','guide.css','guide.js',
+export const assets = ['favicon.png','guide.css','guide.js',
+  'catalog.css','art/portal-1200.webp','art/portal-2400.webp',
+  'art/youtube.png','art/instagram.png','art/x.svg',
   ...['cormorantgaramond','grenzegotisch'].flatMap(f => ['fonts/' + f + '.ttf','fonts/' + f + '-OFL.txt']),
   ...[...codes,'back','heroes','leather','map','oi','paper'].map(f => 'art/' + f + '.webp'),
   ...['die','directions','easy','hard','languages','ornament'].map(f => 'art/' + f + '.svg')];
@@ -34,6 +36,10 @@ export function checkCatalog(catalog, books) {
     const book = books[game.edition];
     assert(book && book.id === game.edition && book.languages.length, 'Invalid edition');
     assert(assets.includes('art/' + game.cover), 'Invalid cover');
+    if (game.banner) {
+      for (const name of [game.banner, game.bannerLarge])
+        assert(assets.includes('art/' + name), 'Invalid catalog image');
+    }
     const keys = Object.values(book.chapters).flat();
     assert.equal(new Set(keys).size, keys.length, 'Duplicate rule');
     for (const lang of book.languages) {

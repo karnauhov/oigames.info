@@ -1,6 +1,7 @@
 ---
 import { art, base, guide, languages, origin, routes } from '../site.mjs';
 import Book from '../components/Book.astro';
+import Catalog from '../components/Catalog.astro';
 import pkg from '../../package.json';
 
 export function getStaticPaths() {
@@ -14,6 +15,8 @@ const langs = languages(page.game);
 const primary = guide(page, page.lang || langs[0]);
 const canonical = origin + (page.lang ? primary.localized(primary.lang) : base + (page.alias || page.path));
 const neutral = ['lang','catalog'].includes(page.view);
+const catalog = page.view === 'catalog';
+const Content = catalog ? Catalog : Book;
 ---
 <!doctype html>
 <html lang={primary.lang}>
@@ -22,22 +25,22 @@ const neutral = ['lang','catalog'].includes(page.view);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{primary.title}</title>
     {pkg.version.includes('-') && <meta name="robots" content="noindex,nofollow" />}
-    <meta name="description" content={primary.t.goal} />
+    <meta name="description" content={catalog ? page.game.summary?.[primary.lang] : primary.t.goal} />
     <meta property="og:title" content={primary.title} />
-    <meta property="og:image" content={origin + art(page.game.cover)} />
+    <meta property="og:image" content={origin + art(catalog ? page.game.banner : page.game.cover)} />
     <meta property="og:url" content={canonical} />
     <link rel="canonical" href={canonical} />
     {langs.map(lang => <link rel="alternate" hreflang={lang} href={neutral ? canonical + '?lang=' + lang : origin + primary.localized(lang)} />)}
-    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
-    <link rel="preload" href={base + 'fonts/cormorantgaramond.ttf'} as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href={base + 'guide.css'} />
+    <link rel="icon" type="image/png" href={base + 'favicon.png'} />
+    {!catalog && <link rel="preload" href={base + 'fonts/cormorantgaramond.ttf'} as="font" type="font/ttf" crossorigin />}
+    <link rel="stylesheet" href={base + (catalog ? 'catalog.css' : 'guide.css')} />
     <script is:inline defer src={base + 'guide.js'}></script>
   </head>
   <body data-base={base} data-lang={page.lang} data-view={page.view} data-alias={page.alias}
         data-game={page.game.slug} data-available={langs.join(',')} data-suffix={primary.suffix}>
-    <Book ctx={primary} />
+    <Content ctx={primary} />
     {!page.lang && langs.slice(1).map(l => (
-      <template data-locale={l}><Book ctx={guide(page, l)} /></template>
+      <template data-locale={l}><Content ctx={guide(page, l)} /></template>
     ))}
   </body>
 </html>

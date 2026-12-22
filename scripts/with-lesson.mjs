@@ -64,7 +64,8 @@ function copySite(dir) {
     const rel=relative(dist,path);
     if(name!=='index.html'){if(!release)output(rel,readFileSync(path));continue;}
     let html=readFileSync(path,'utf8');
-    assert(html.includes('href="'+base+'guide.css"'));
+    const stylesheet = rel === join('games','index.html') ? 'catalog.css' : 'guide.css';
+    assert(html.includes('href="'+base+stylesheet+'"'));
     if(/data-view="(home|rules|turn|card|cards)"/.test(html)&&html.includes('data-game="labyrinth"')){
       html=html.replace('</head>',css+script(setup,'entry')+'</head>');
     }
@@ -93,7 +94,7 @@ for (const [i,l] of locales.entries()) {
 <link rel="canonical" href="${videoURL(l)}">${alternates}
 <meta property="og:title" content="${title} | OI Games"><meta property="og:url" content="${videoURL(l)}">
 <meta property="og:image" content="${origin+base+media}poster.webp">
-<link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
+<link rel="icon" type="image/png" href="${base}favicon.png">
 <link rel="stylesheet" href="${base}guide.css">${css}${script(settings,'player')}</head>
 <body><div id="book" class="film-book"><header>
 <a class="brand" href="${path}" aria-label="OI Games"><img src="${base}art/oi.webp" alt=""><span>OI Games</span></a>

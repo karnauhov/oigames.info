@@ -56,8 +56,8 @@ for (const file of expected) {
   }
   if (assets.includes(file)) {
     assert.deepEqual(data, readFileSync('public/' + file), 'Changed asset ' + file);
-    if (file === 'favicon.svg') assert.equal(createHash('sha256').update(data).digest('hex'),
-      'c0a4777716189aa7c8c560b602d5b810f03b72bfdf1616826d901a6e3e445d92');
+    if (file === 'favicon.png') assert.equal(createHash('sha256').update(data).digest('hex'),
+      'd260a45bde2d0be447392df378ea2fc7d3f9c1e205125b58ef66c45b5a15570c');
     continue;
   }
   if (file === 'sitemap.xml') continue;
@@ -69,7 +69,7 @@ for (const file of expected) {
   const attrs = (tag, key) => nodes.filter(([n]) => n === tag).map(([,a]) => a[key]);
   const rel = type => nodes.filter(([n,a]) => n === 'link' && a.rel === type).map(([,a]) => a);
   assert.deepEqual(attrs('html','lang'), [page.lang || 'en'], file);
-  assert.deepEqual(rel('icon'), [{rel:'icon',type:'image/svg+xml',href:base+'favicon.svg'}], file);
+  assert.deepEqual(rel('icon'), [{rel:'icon',type:'image/png',href:base+'favicon.png'}], file);
   if (missing) {
     assert.deepEqual(attrs('form','action').sort(), languages.map(l=>base+l+'/labyrinth/cards/').sort());
     assert.deepEqual(attrs('input','name'),['q','q','q']);
@@ -79,7 +79,9 @@ for (const file of expected) {
     assert.equal(canon.length,1,file);
     const og = property => nodes.filter(([n,a]) => n==='meta' && a.property==='og:'+property).map(([,a])=>a.content);
     assert.deepEqual(og('url'), [canon[0].href], file);
-    assert.deepEqual(og('image'), [origin+base+(page.view==='video'?'lesson/poster.webp':'art/'+page.game.cover)], file);
+    const previewImage = page.view === 'video' ? 'lesson/poster.webp' :
+      'art/' + (page.view === 'catalog' ? page.game.banner : page.game.cover);
+    assert.deepEqual(og('image'), [origin + base + previewImage], file);
     assert.deepEqual(rel('alternate').map(a=>a.hreflang).sort(),[...languages].sort(),file);
     if (!page.alias) assert.equal(canon[0].href,origin+base+page.path,file);
   }
@@ -125,7 +127,7 @@ try {
   }
   for (const path of ['missing/','documents/','resources/','package.json','.git/config','phone/','assets/probe.svg'])
     assert.equal((await fetch(local+path)).status,404,path);
-  if (process.platform === 'linux') for (const path of ['EN/labyrinth/rules/','Favicon.svg'])
+  if (process.platform === 'linux') for (const path of ['EN/labyrinth/rules/','Favicon.png'])
     assert.equal((await fetch(local+path)).status,404,path);
   console.log('Verified',process.platform,base,pages.length+videos.length+1,'pages',assets.length+lessonFiles.length,'assets',links,'links',hash.digest('hex'));
 } finally { await server.stop(); }

@@ -1,0 +1,16 @@
+---
+import { art } from '../site.mjs';
+
+const profiles = [
+  { name: 'YouTube', href: 'https://www.youtube.com/@oigames_info', icon: 'youtube.png', width: 37, height: 26 },
+  { name: 'Instagram', href: 'https://www.instagram.com/oigames.info/', icon: 'instagram.png', width: 28, height: 28 },
+  { name: 'X', href: 'https://x.com/oigames_info', icon: 'x.svg', width: 25, height: 26 },
+];
+---
+<footer>
+  {profiles.map(({ name, href, icon, width, height }) => (
+    <a href={href} aria-label={name} title={name}>
+      <img src={art(icon)} width={width} height={height} alt={name} class:list={{ mono: name === 'X' }} />
+    </a>
+  ))}
+</footer>

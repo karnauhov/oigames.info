@@ -1,6 +1,7 @@
 ---
-import { art, base, editions, games, languages, locales } from '../site.mjs';
+import { art, base, languages, locales } from '../site.mjs';
 import Action from './Action.astro';
+import SocialLinks from './SocialLinks.astro';
 import Rules from './Rules.astro';
 import Rooms from './Rooms.astro';
 import Turn from './Turn.astro';
@@ -9,7 +10,6 @@ const { ctx } = Astro.props;
 const { page, lang, book, text, t, home, title, localized } = ctx;
 const { view, game } = page;
 const choices = languages(game);
-const catalog = games.filter(item => languages(item).includes(lang));
 const target = view === 'home' && !page.path ? 'rules/' : ctx.suffix;
 const picker = base + 'lang/?lang=' + lang + '&game=' + game.slug + '&from=' + (page.path ? target : 'qr');
 const back = view === 'card' ? home + 'cards/' : view === 'print' ? home + 'rules/' : home;
@@ -19,7 +19,7 @@ const back = view === 'card' ? home + 'cards/' : view === 'print' ? home + 'rule
     <a class="brand" href={base + 'games/?lang=' + lang} aria-label="OI Games">
       <img src={art('oi.webp')} alt="" /><span>OI Games</span>
     </a>
-    {!['home','lang','catalog'].includes(view) && <nav class="sections" aria-label={text.BOOK.short}>
+    {!['home','lang'].includes(view) && <nav class="sections" aria-label={text.BOOK.short}>
       <a href={home}>{text.BOOK.short}</a>
       <a href={home + 'turn/'} aria-current={view === 'turn' ? 'page' : undefined}>{t.start}</a>
       <a href={home + 'cards/'} aria-current={['cards','card'].includes(view) ? 'page' : undefined}>{t.rooms}</a>
@@ -51,28 +51,21 @@ const back = view === 'card' ? home + 'cards/' : view === 'print' ? home + 'rule
         <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
       </div>
     </section>}
-    {['lang','catalog'].includes(view) && <section class="center">
+    {view === 'lang' && <section class="center">
       <div class="world"><img src={art('map.webp')} alt="" width="709" height="417" /></div>
-      <h1>{view === 'lang' ? t.choose : t.catalog}</h1>
+      <h1>{t.choose}</h1>
       <img src={art('ornament.svg')} alt="" class="ornament" />
-      {view === 'lang' ? <>
-        {choices.length > 6 && <label class="field" hidden data-enhance><i class="glyph magnify" aria-hidden="true"></i>
-          <input id="lang-search" type="search" placeholder={t.langSearch} aria-label={t.langSearch} /></label>}
-        <nav id="choices">
-          {choices.map(l => <a class="choice" lang={l} hreflang={l} href={localized(l) + 'rules/'} aria-current={l === lang ? 'true' : undefined}>
-            <span>{locales[l].language}</span>{l === lang ? <b>✓</b> : <i class="chevron" aria-hidden="true"></i>}
-          </a>)}
-        </nav>
-        <a href={home} class="btn primary"><img class="mini" src={art(game.cover)} alt="" /><span>{text.BOOK.short}</span><i class="chevron" aria-hidden="true"></i></a>
-        <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
-      </> : <div class="catalog">
-        {catalog.map(item => <a href={base + lang + '/' + item.slug + '/'}>
-          <img class="card" src={art(item.cover)} alt="" />
-          <b>{editions[item.edition].translations[lang].text.BOOK.short}</b>
+      {choices.length > 6 && <label class="field" hidden data-enhance><i class="glyph magnify" aria-hidden="true"></i>
+        <input id="lang-search" type="search" placeholder={t.langSearch} aria-label={t.langSearch} /></label>}
+      <nav id="choices">
+        {choices.map(l => <a class="choice" lang={l} hreflang={l} href={localized(l) + 'rules/'} aria-current={l === lang ? 'true' : undefined}>
+          <span>{locales[l].language}</span>{l === lang ? <b>✓</b> : <i class="chevron" aria-hidden="true"></i>}
         </a>)}
-      </div>}
+      </nav>
+      <a href={home} class="btn primary"><img class="mini" src={art(game.cover)} alt="" /><span>{text.BOOK.short}</span><i class="chevron" aria-hidden="true"></i></a>
+      <a class="sub" href={base + 'games/?lang=' + lang}>{t.catalog} <i class="chevron" aria-hidden="true"></i></a>
     </section>}
-    {!['home', 'lang', 'catalog'].includes(view) && <a class="back" href={back} data-home={home} data-title={text.BOOK.short}>
+    {!['home', 'lang'].includes(view) && <a class="back" href={back} data-home={home} data-title={text.BOOK.short}>
       <i class="chevron" aria-hidden="true"></i>
       <span>{view === 'card' ? t.index : view === 'print' ? t.rules : text.BOOK.short}</span>
     </a>}
@@ -80,9 +73,5 @@ const back = view === 'card' ? home + 'cards/' : view === 'print' ? home + 'rule
     {['cards','card'].includes(view) && <Rooms ctx={ctx} />}
     {view === 'turn' && <Turn ctx={ctx} />}
   </main>
-  {['home','catalog'].includes(view) && <footer>
-    <a href="https://www.youtube.com/@oigames_info">YouTube</a>
-    <a href="https://www.instagram.com/oigames.info/">Instagram</a>
-    <a href="https://x.com/oigames_info">X</a>
-  </footer>}
+  {view === 'home' && <SocialLinks />}
 </div>
