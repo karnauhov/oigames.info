@@ -64,7 +64,7 @@ function copySite(dir) {
     const rel=relative(dist,path);
     if(name!=='index.html'){if(!release)output(rel,readFileSync(path));continue;}
     let html=readFileSync(path,'utf8');
-    const stylesheet = rel === join('games','index.html') ? 'catalog.css' : 'guide.css';
+    const stylesheet = html.includes('data-view="catalog"') ? 'catalog.css' : 'guide.css';
     assert(html.includes('href="'+base+stylesheet+'"'));
     if(/data-view="(home|rules|turn|card|cards)"/.test(html)&&html.includes('data-game="labyrinth"')){
       html=html.replace('</head>',css+script(setup,'entry')+'</head>');

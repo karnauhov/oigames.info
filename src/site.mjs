@@ -24,13 +24,13 @@ export const rules = games.flatMap(game => languages(game).map(lang => ({
   lang, game, copy: locales[lang], path: lang + '/' + game.slug + '/rules/',
 })));
 
-// Keep the cover at the Spanish QR stable as new games are added.
+// The printed root QR opens the catalog. Each game keeps its own cover URL.
 export function routes(catalog = games, books = editions) {
   const pages = [];
   function add(path, view, game = featured, lang = null, code = null, alias = null) {
     pages.push({ path, view, game, lang, code, alias });
   }
-  add('', 'home');
+  add('', 'catalog');
   add('lang/', 'lang');
   add('games/', 'catalog');
   for (const game of catalog) {

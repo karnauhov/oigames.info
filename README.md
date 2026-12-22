@@ -1,6 +1,6 @@
 # OI Games
 
-The [OI Games website](https://www.oigames.info/) provides player support for Labyrinth. This release candidate includes the rules, a first turn, a printable reference, 49 illustrated rooms and a video lesson in English, Spanish and Ukrainian. Prerelease builds ask search engines to skip indexing.
+The [OI Games website](https://www.oigames.info/) opens the games catalog at both `/` and `/games/`. A saved language only changes the catalog language. The [Labyrinth guide](https://www.oigames.info/labyrinth/) includes the rules, a first turn, a printable reference, 49 illustrated rooms and a video lesson in English, Spanish and Ukrainian. Prerelease builds ask search engines to skip indexing.
 
 ## Run locally
 

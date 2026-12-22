@@ -20,6 +20,16 @@ test('rejects missing, duplicate and case-mismatched paths', () => {
   }
 });
 
+test('the site root opens the catalog and game links still open Labyrinth', () => {
+  const pages = routes();
+  const view = path => pages.find(page => page.path === path)?.view;
+  for (const path of ['', 'games/']) assert.equal(view(path), 'catalog');
+  for (const prefix of ['', 'en/', 'es/', 'uk/'])
+    assert.equal(view(prefix + 'labyrinth/'), 'home');
+  assert.equal(view('lang/'), 'lang');
+  for (const rule of rules) assert.equal(view(rule.path), 'rules');
+});
+
 test('a second edition advertises only translations it contains', () => {
   const second = { ...games[0], slug:'test-game', edition:'test-edition' };
   const book = structuredClone(editions[games[0].edition]);
@@ -31,7 +41,7 @@ test('a second edition advertises only translations it contains', () => {
   const pages = routes([...games,second], books);
   assert(pages.some(p => p.path === 'es/test-game/cards/b4/'));
   assert(!pages.some(p => p.path === 'en/test-game/'));
-  assert.equal(pages.find(p => p.path === '').game.slug,'labyrinth');
+  assert.equal(pages.find(p => p.path === '').view,'catalog');
   for (const slug of ['labyrinth','lang','uk','ua','games','../src','Example'])
     assert.throws(() => checkCatalog([...games, { ...second, slug }], books));
   book.languages.push('uk');
