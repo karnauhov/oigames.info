@@ -1,41 +1,53 @@
 {
   "edition": "es-4820269920019",
   "duration": 382.3,
+  "youtube": { "videoId": "PPm6XaXWAHo", "byLanguage": {} },
   "languages": { "es": "Español", "en": "English", "uk": "Українська" },
   "chapters": [
-    [0, "Objetivo y componentes", "Goal and contents", "Мета і склад гри"],
-    [38, "Montaje del tablero", "Setting up the board", "Підготовка поля"],
-    [66.5, "Las seis caras del dado", "The six sides of the die", "Шість граней кубика"],
-    [118.5, "Cómo moverse", "Moving your pawn", "Як рухати фішку"],
-    [141.5, "El quinto paso", "The fifth step", "П’ятий крок"],
-    [186.3, "Los telepuertos", "Teleports", "Телепорти"],
-    [218.8, "Niveles de dificultad", "Difficulty levels", "Рівні складності"],
-    [232.3, "Trampas y marcadores", "Traps and tokens", "Пастки й жетони"],
-    [286.8, "Turnos extra", "Extra turns", "Додаткові ходи"],
-    [311.3, "De D5 a D1", "From D5 to D1", "Від D5 до D1"],
-    [360.3, "La salida", "The exit", "Вихід"]
+    { "start": 0, "seek": 0, "es": "Objetivo y componentes", "en": "Goal and contents", "uk": "Мета і склад гри" },
+    { "start": 38, "seek": 38, "es": "Montaje del tablero", "en": "Setting up the board", "uk": "Підготовка поля" },
+    { "start": 66.5, "seek": 66, "es": "Las seis caras del dado", "en": "The six sides of the die", "uk": "Шість граней кубика" },
+    { "start": 118.5, "seek": 118, "es": "Cómo moverse", "en": "Moving your pawn", "uk": "Як рухати фішку" },
+    { "start": 141.5, "seek": 141, "card": "A2", "es": "El quinto paso", "en": "The fifth step", "uk": "П’ятий крок" },
+    { "start": 186.3, "seek": 186, "card": "A2", "es": "Los telepuertos", "en": "Teleports", "uk": "Телепорти" },
+    { "start": 218.8, "seek": 219, "es": "Niveles de dificultad", "en": "Difficulty levels", "uk": "Рівні складності" },
+    { "start": 232.3, "seek": 232, "es": "Trampas y marcadores", "en": "Traps and tokens", "uk": "Пастки й жетони" },
+    { "start": 286.8, "seek": 286, "es": "Turnos extra", "en": "Extra turns", "uk": "Додаткові ходи" },
+    { "start": 311.3, "seek": 311, "es": "De D5 a D1", "en": "From D5 to D1", "uk": "Від D5 до D1" },
+    { "start": 360.3, "seek": 360, "es": "La salida", "en": "The exit", "uk": "Вихід" }
   ],
   "rules": {
     "story": 0, "setup": 30, "turn": 66.5, "teleports": 186.3, "end": 218.8, "symbols": 286.8,
-    "effects": 232.3, "finish": 360.3, "example": 141.5
+    "effects": 247.8, "finish": 360.3, "example": 141.5
+  },
+  "examples": {
+    "STORY": "GOAL", "REF": "DIE.1", "SIGN.PLAYER": "SIGN.EVERY",
+    "G4": "STOP", "C5": "STOP", "CLIFF": "SIGN.EVERY", "C3": "A1", "G2": "A1",
+    "D6": "GATE.CROSS", "A4": "GATE.CROSS", "E3": "SIGN.EVERY"
   },
   "rooms": {
     "A1": 247.8, "A2": 141.5, "A3": 232.3, "B0": 141.5, "B4": 293.8,
     "C2": 279.3, "D1": 335.8, "D5": 311.3, "E5": 273.3, "F0": 360.3
   },
   "es": {
+    "youtube": "Vídeo completo", "trackHint": "Idioma en YouTube · Configuración › Pista de audio",
+    "related": "Ejemplo", "card": "Carta",
     "watch": "Ver cómo se juega", "title": "Cómo jugar", "back": "Volver", "audio": "Audio",
     "captions": "Subtítulos", "off": "Sin subtítulos", "auto": "Idioma del sitio", "chapters": "Capítulos",
     "play": "Reproducir", "text": "Leer las reglas", "from": "Ver desde", "error": "No se pudo cargar el vídeo.",
     "retry": "Reintentar", "ccError": "No se han podido cargar los subtítulos.", "resume": "Continuar", "restart": "Desde el inicio"
   },
   "en": {
+    "youtube": "Full video", "trackHint": "YouTube language · Settings › Audio track",
+    "related": "Example", "card": "Card",
     "watch": "Watch how to play", "title": "How to play", "back": "Back", "audio": "Audio",
     "captions": "Subtitles", "off": "Off", "auto": "Site language", "chapters": "Chapters",
     "play": "Play", "text": "Read the rules", "from": "Watch from", "error": "The video could not load.",
     "retry": "Try again", "ccError": "Subtitles could not load.", "resume": "Resume", "restart": "From the start"
   },
   "uk": {
+    "youtube": "Повне відео", "trackHint": "Мова в YouTube · Налаштування › Звукова доріжка",
+    "related": "Приклад", "card": "Карта",
     "watch": "Подивитися, як грати", "title": "Як грати", "back": "Назад", "audio": "Озвучення",
     "captions": "Субтитри", "off": "Вимкнено", "auto": "Мова сайту", "chapters": "Розділи",
     "play": "Відтворити", "text": "Читати правила", "from": "Дивитися з", "error": "Не вдалося завантажити відео.",

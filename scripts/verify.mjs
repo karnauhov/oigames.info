@@ -91,7 +91,13 @@ for (const file of expected) {
     [base+'guide.js', ...(withLesson ? [base+'lesson/entry.js'] : [])], file);
   if (page.view==='video') {
     assert.deepEqual(attrs('video','preload'),['none']);
-    assert.deepEqual(attrs('button','data-second').filter(Boolean),lesson.chapters.map(c=>String(c[0])));
+    assert.deepEqual(attrs('button','data-second').filter(Boolean),lesson.chapters.map(c=>String(c.start)));
+    assert.deepEqual(attrs('button','data-seek').filter(Boolean),lesson.chapters.map(c=>String(c.seek)));
+    const youtube = 'https://youtu.be/' + (lesson.youtube.byLanguage[page.lang] ?? lesson.youtube.videoId);
+    const full = nodes.filter(([n,a]) => n==='a' && a.id==='lesson-full');
+    assert.equal(full.length,1,file);
+    const [,link] = full[0];
+    assert(link.href===youtube && link.rel==='noopener noreferrer' && link.target==='_blank',file);
   }
   assert(!nodes.some(([n,a]) => ['iframe','base','object','embed'].includes(n) ||
     n==='form' && a.method!=='dialog' && !(missing && a.method==='get')),file);
@@ -102,6 +108,7 @@ for (const file of expected) {
     if (ref == null) continue;
     links++;
     if (external.includes(ref)) continue;
+    if (page.view==='video' && n==='a' && a.id==='lesson-full') continue;
     const url = new URL(ref,origin+base+page.path);
     assert.equal(url.origin,origin,ref);
     assert(url.pathname.startsWith(base), ref);

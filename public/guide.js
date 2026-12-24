@@ -121,8 +121,8 @@
       by('empty').hidden = count > 0;
       book.classList.toggle('no-results', count === 0 && (selectFirst || document.body.dataset.view === 'cards'));
       update({ q: input.value, filter: selected === 'all' ? null : selected });
-      for (const a of [...cards, by('quick')]) withState(a, ['q','filter']);
-      for (const a of all('.room-info a:not(.zoom)')) withState(a, ['q','filter']);
+      for (const a of [...cards, by('quick')]) withState(a, ['q','filter','level']);
+      for (const a of all('.room-info a:not(.zoom,.watch-scene)')) withState(a, ['q','filter','level']);
       const selectedRoom = by('room-' + one('.room-info').dataset.code);
       if (wide.matches && count && selectedRoom.hidden && (selectFirst || document.body.dataset.view === 'cards')) {
         openRoom(cards.find(a => !a.hidden), true);
@@ -205,19 +205,20 @@
     const link = by('rule-link');
     const grid = one('[data-index]');
     grid.href = home + 'cards/?return=grid';
-    withState(grid, ['q','filter']);
+    withState(grid, ['q','filter','level']);
     const isCard = document.body.dataset.view === 'card';
     const showGrid = wide.matches || !isCard;
     back.href = showGrid ? back.dataset.home : grid.href;
     one('.back span').textContent = showGrid ? back.dataset.title : grid.textContent.trim();
     if (current().searchParams.get('via') === 'rules') {
       back.href = home + 'rules/#' + link.dataset.anchor;
+      withState(back, ['level']);
       one('.back span').textContent = link.dataset.label;
     }
     const selected = by('room-' + one('.room-info').dataset.code);
     one('#grid [aria-current]')?.removeAttribute('aria-current');
     if (wide.matches || isCard) selected.setAttribute('aria-current', 'page');
-    for (const a of all('.room-info .inline-cards a, .room-info .row:not([data-index])')) withState(a, ['q','filter']);
+    for (const a of all('.room-info .inline-cards a, .room-info .row:not([data-index])')) withState(a, ['q','filter','level']);
     const dialog = one('dialog');
     if (dialog.showModal) one('.zoom').onclick = e => {
       e.preventDefault();
@@ -270,6 +271,7 @@
       const compare = by('compare');
       compare.textContent = variant === 'M5' ? compare.dataset.match : compare.dataset.miss;
       update({ level, variant, step: i });
+      if (/^[A-G][0-6]$/.test(via)) withState(one('.back'), ['q','filter','level']);
     }
     by('prev').onclick = () => { i = Math.max(0,i-1); render(); };
     by('next').onclick = () => { i = (i+1) % frames().length; render(); };
@@ -291,6 +293,7 @@
   }
 
   function rules() {
+    for (const a of all('.rule-nav a, .chapters a[href*="/cards/"], .chapters a[href*="/turn/"]')) withState(a, ['level']);
     const contents = by('contents');
     const chapters = all('.chapters details');
     const links = all('.chapter-index a[href^="#"]');

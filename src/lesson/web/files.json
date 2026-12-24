@@ -1,21 +1,21 @@
 {
   "picture": "clean-v2.mp4",
-  "mix": "layers-v2",
+  "mix": "OIG19-1",
   "renditions": {
     "es": {
-      "size": 47479045,
+      "size": 47475935,
       "initBytes": 414744,
-      "sha256": "d95813b3b405c163ee8343799d6a75564b527422b57d695fe611be987a9d74e7"
+      "sha256": "59d20ea9105c49b69265f175acf648628b6d01d467e171a3554e0e910e43e7b3"
     },
     "en": {
       "size": 47485055,
       "initBytes": 414744,
-      "sha256": "6708ef979506de1f87f3994659651a9bd4c96b31a0f765b1b1d21c37285c5e64"
+      "sha256": "83773f9a295864521e167e419064dcf43aae61379ddade0b1fdf5e110a09a4ea"
     },
     "uk": {
-      "size": 47469314,
+      "size": 47467993,
       "initBytes": 414744,
-      "sha256": "14d416c4e6ffe281b63dad20794949888a2bf56c59744f3b84f7c5493905dd97"
+      "sha256": "034fcafec6115a22c50a8fc9a902998dc5a01fbe5a786dc33846788526c2f171"
     }
   }
 }

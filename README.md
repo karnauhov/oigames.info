@@ -44,6 +44,12 @@ The reviewed package in `src/lesson/web/` contains `{en,es,uk}.mp4`, `{en,es,uk}
 - Keep source archives, account records, raw illustrations, media masters, private game content, credentials and diagnostic captures outside the public tree. Inspect the staged diff, file metadata and history before a push. Never package the checkout for Pages.
 - The lockfile fixes the dependency tree. The temporary `css-what` override brings the SVG toolchain to 8.1.0. Recheck it when upgrading Astro or SVGO. Dependency install scripts are disabled in `.npmrc`.
 
+### Lesson links and languages
+
+The local player uses the OIG19 audio and captions. In `src/lesson/catalog.json`, each chapter has a fractional `start` for the local film and a separate whole-second `seek` for YouTube. Keep both values from the approved chapter sheet. For example, the difficulty chapter starts at 218.8 seconds and the link opens at 219. The video ID in `youtube.videoId` is shared. Only set an entry such as `youtube.byLanguage.uk` after a separate language release is approved and public. The site never embeds YouTube.
+
+Rules use the first matching scene unless a more specific cue is defined in `scripts/with-lesson.mjs`. For a rule with no scene, use `examples` to name the related rule that players will see. Test a direct link to `/es/labyrinth/rules/#teleports`, open the lesson, switch languages and check A2. Repeat from a room with a search and difficulty selection, and return using the player’s back link.
+
 ## Deployment and rollback
 
 Every push to `main` triggers **Release to Pages** unless the commit explicitly skips CI. A local commit, a push to another branch or a pull request cannot publish the site. **Check static site** remains available as a separate read-only manual check of both base paths.

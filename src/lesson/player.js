@@ -30,12 +30,24 @@
   const start = query.has('t') ? clamp(Number(query.get('t'))) : clamp(Number(get('time')));
   let pos = start, playing = false, loading = false, loaded = false, generation = 0, track = null, lastSave = -1;
   const back = find('lesson-return');
+  const full = find('lesson-full');
+  const moment = find('lesson-moment');
+  const card = find('lesson-card');
   const from = query.get('from');
   if (from && from.startsWith(home.pathname)) {
     const u = new URL(from,home);
     if (u.origin === home.origin && u.pathname.startsWith(home.pathname) &&
         /^(|rules\/|turn\/|cards\/(?:[a-g][0-6]\/)?)$/.test(u.pathname.slice(home.pathname.length))) back.href = u.href;
   }
+  const sourceCard = back.pathname.match(/\/cards\/([a-g][0-6])\/$/)?.[1];
+  if (sourceCard) back.lastChild.textContent = local.card + ' ' + sourceCard.toUpperCase();
+  function withLevel(path) {
+    const url = new URL(path,home);
+    const level = new URL(back.href).searchParams.get('level');
+    if (level === 'easy' || level === 'hard') url.searchParams.set('level',level);
+    return url.href;
+  }
+  let activeScene;
   function position(n) {
     pos = clamp(n);
     const current = buttons.findLast(b => Number(b.dataset.second) <= pos + .002) || buttons[0];
@@ -44,8 +56,22 @@
       else b.removeAttribute('aria-current');
     }
     const scene = catalog.scenes.findLast(s => s[0] <= pos + .002) || catalog.scenes[0];
-    find('lesson-rules').href = new URL(scene[1],home);
-    find('lesson-now').textContent = current.lastElementChild.textContent;
+    if (scene !== activeScene) {
+      activeScene = scene;
+      const time = scene[0] === Number(current.dataset.second) ? Number(current.dataset.seek) : Math.floor(scene[0]);
+      moment.href = full.href + '?t=' + time;
+      moment.textContent = local.from + ' ' + clock(time);
+      moment.hidden = time === 0;
+      find('lesson-now').textContent = current.lastElementChild.textContent;
+      const code = scene[1].match(/^cards\/([a-g][0-6])\/$/)?.[1] || scene[2];
+      card.hidden = !code || sourceCard === code;
+      if (!card.hidden) {
+        card.href = withLevel('cards/' + code + '/');
+        card.textContent = local.card + ' ' + code.toUpperCase();
+      }
+      find('lesson-rules').href = withLevel(scene[1].startsWith('cards/') ?
+        (code ? 'rules/#rule-' + code : 'rules/') : scene[1]);
+    }
     find('lesson-when').textContent = (pos > 1 ? local.resume : local.play) + ' · ' + clock(pos);
     find('lesson-restart').hidden = pos < 1;
     for (const link of document.querySelectorAll('[data-film-lang]')) {
@@ -134,6 +160,11 @@
     } else switchFile(true);
   }
   cover.onclick = () => jump(pos);
+  for (const link of [full,moment]) link.onclick = () => {
+    playing = false;
+    film.pause();
+    save('time',pos);
+  };
   find('lesson-restart').onclick = () => jump(0);
   for (const button of buttons) button.onclick = () => jump(Number(button.dataset.second));
   audio.onchange = () => {

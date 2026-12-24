@@ -44,7 +44,7 @@ const illustrations = key => Object.keys(book.cards).filter(code => book.cards[c
   <div class="chapters">
     {Object.entries(sections).map(([id, label], index) => <details id={id} name="chapters">
       <summary><small>{String(index + 1).padStart(2, '0')}</small><strong>{label}</strong><i class="chevron" aria-hidden="true"></i></summary>
-      {book.chapters[id]?.map(key => <article id={'rule-' + key.toLowerCase().replaceAll('.', '-')}>
+      {book.chapters[id]?.map(key => <article data-rule={key} id={'rule-' + key.toLowerCase().replaceAll('.', '-')}>
         <h2><a href={'#rule-' + key.toLowerCase().replaceAll('.', '-')}>{text[key].short}</a></h2>
         <p>{text[key].full}</p>
         {key === 'REF' && <Directions text={text} />}
@@ -55,7 +55,7 @@ const illustrations = key => Object.keys(book.cards).filter(code => book.cards[c
           </a>)}
         </div>}
       </article>)}
-      {id === 'faq' && Object.entries(questions).map(([q, key]) => <article id={q}>
+      {id === 'faq' && Object.entries(questions).map(([q, key]) => <article id={q} data-rule={key}>
         <h2><a href={'#' + q}>{t[q]}</a></h2><p>{text[key].full}</p>
       </article>)}
       {id === 'updates' && <article><p>{t.correction}</p>
